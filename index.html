@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peluang Arcade — Kelas Matematika bersama Sir Junaedy Bella</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
@@ -679,8 +680,18 @@
 
       <!-- HERO SECTION -->
       <div class="nb-card relative overflow-hidden bg-gradient-to-br from-[#FFE600] via-[#FFF480] to-[#00E5FF] p-6 sm:p-9">
+        <!-- Small Corner Button: QR Code / Share -->
+        <button
+          id="btn-landing-share-qr"
+          onclick="openShareQRModal()"
+          class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 nb-btn bg-white/95 hover:bg-[#A3FF12] px-2.5 py-1.5 text-[11px] sm:text-xs"
+          title="Tampilkan QR Code & bagikan link game ini"
+        >
+          <span>📱</span><span>QR Code / Share</span>
+        </button>
+
         <!-- Floating Neo-Brutalist Math SVG Illustrations -->
-        <div class="hidden md:block absolute top-5 right-8 animate-float select-none pointer-events-none" aria-hidden="true">
+        <div class="hidden md:block absolute top-16 right-8 animate-float select-none pointer-events-none" aria-hidden="true">
           <svg width="78" height="78" viewBox="0 0 100 100">
             <rect x="10" y="10" width="80" height="80" rx="18" fill="#18181B" transform="translate(5,5)"/>
             <rect x="10" y="10" width="80" height="80" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-width="6"/>
@@ -1888,6 +1899,55 @@
 
       <div class="flex justify-end">
         <button onclick="closeModal('modal-shop')" class="nb-btn bg-zinc-100 px-5 py-2 text-sm">Tutup Toko</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 13: QR CODE / SHARE URL AKTIF ==================== -->
+  <div id="modal-share-qr" class="modal-backdrop hidden">
+    <div class="nb-card bg-white w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 animate-pop my-auto text-center">
+      <div class="flex items-center justify-between border-b-2 border-zinc-200 pb-3 text-left">
+        <div>
+          <span class="nb-badge bg-[#00E5FF] px-3 py-0.5 text-xs">BAGIKAN GAME</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-xl mt-1">📱 QR Code / Share</h3>
+        </div>
+        <button onclick="closeModal('modal-share-qr')" class="nb-btn bg-zinc-100 px-3 py-1 text-sm">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm font-semibold text-zinc-700 leading-relaxed">
+        Scan QR Code di bawah menggunakan kamera HP siswa untuk langsung membuka <strong>Kelas Matematika bersama Sir Junaedy Bella</strong>!
+      </p>
+
+      <!-- Auto-generated QR Code Canvas/Image via QRCode.js -->
+      <div class="flex justify-center">
+        <div class="bg-white border-[3px] border-zinc-900 rounded-2xl p-4 shadow-[5px_5px_0_#18181b] inline-flex flex-col items-center">
+          <div id="share-qr-code-box" class="w-[210px] h-[210px] flex items-center justify-center"></div>
+        </div>
+      </div>
+
+      <!-- Active URL Display -->
+      <div class="text-left space-y-1">
+        <label for="share-url-display" class="block text-[11px] font-extrabold uppercase text-zinc-500">URL Aktif Saat Ini:</label>
+        <input
+          id="share-url-display"
+          type="text"
+          readonly
+          onclick="this.select()"
+          class="nb-input w-full px-3 py-2 text-xs font-bold bg-[#FFFDF5] text-zinc-800"
+        />
+      </div>
+
+      <div id="share-file-protocol-note" class="hidden text-[11px] font-bold text-amber-900 bg-amber-50 border-2 border-amber-400 rounded-xl px-3 py-2 text-left">
+        💡 Game ini sedang dibuka dari file lokal (<code>file:///</code>). Saat sudah di-upload online (mis. GitHub Pages / Netlify / Vercel), QR Code ini otomatis berubah menjadi link web yang bisa langsung di-scan HP siswa!
+      </div>
+
+      <div class="flex flex-wrap justify-center sm:justify-end gap-2 pt-1">
+        <button id="btn-copy-share-link" onclick="copyShareLink()" class="nb-btn bg-[#A3FF12] px-4 py-2.5 text-sm flex-1 sm:flex-initial">
+          📋 Salin Link
+        </button>
+        <button onclick="closeModal('modal-share-qr')" class="nb-btn bg-zinc-100 px-5 py-2.5 text-sm">
+          Tutup
+        </button>
       </div>
     </div>
   </div>
@@ -5366,6 +5426,85 @@
       const el = document.getElementById('about-wa-qr');
       if (el) {
         el.innerHTML = generateQRVersion2MSVG('https://wa.me/62817145802');
+      }
+    }
+
+    /* =========================================================================
+       6D. SHARE ACTIVE URL QR CODE MODAL (QRCode.js via CDN)
+    ========================================================================= */
+    function openShareQRModal() {
+      AudioEngine.click();
+      const currentUrl = window.location.href;
+      const box = document.getElementById('share-qr-code-box');
+      const urlInput = document.getElementById('share-url-display');
+      const fileNote = document.getElementById('share-file-protocol-note');
+      const copyBtn = document.getElementById('btn-copy-share-link');
+
+      if (urlInput) urlInput.value = currentUrl;
+      if (fileNote) fileNote.classList.toggle('hidden', !currentUrl.startsWith('file:'));
+      if (copyBtn) {
+        copyBtn.textContent = '📋 Salin Link';
+        copyBtn.classList.remove('bg-[#FFE600]');
+        copyBtn.classList.add('bg-[#A3FF12]');
+      }
+
+      if (box) {
+        box.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(box, {
+              text: currentUrl,
+              width: 204,
+              height: 204,
+              colorDark: '#18181B',
+              colorLight: '#FFFFFF',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          } catch (e) {
+            box.innerHTML = `<div class="text-xs font-bold text-rose-600 p-3">Gagal membuat QR untuk URL ini. Silakan gunakan tombol "Salin Link".</div>`;
+          }
+        } else {
+          box.innerHTML = `<div class="text-xs font-bold text-zinc-600 p-3">🌐 Library QRCode.js butuh koneksi internet untuk membuat QR URL aktif. Kamu tetap bisa klik <strong>Salin Link</strong> di bawah!</div>`;
+        }
+      }
+
+      openModal('modal-share-qr');
+    }
+
+    function copyShareLink() {
+      const currentUrl = window.location.href;
+      const copyBtn = document.getElementById('btn-copy-share-link');
+      const onSuccess = () => {
+        AudioEngine.correct();
+        if (copyBtn) {
+          copyBtn.textContent = '✅ Link Tersalin!';
+          copyBtn.classList.remove('bg-[#A3FF12]');
+          copyBtn.classList.add('bg-[#FFE600]');
+        }
+        showReactionToast('📋 Link game berhasil disalin ke clipboard!', 'bg-[#A3FF12]');
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentUrl).then(onSuccess).catch(() => {
+          fallbackCopyText(currentUrl, onSuccess);
+        });
+      } else {
+        fallbackCopyText(currentUrl, onSuccess);
+      }
+    }
+
+    function fallbackCopyText(text, cb) {
+      try {
+        const inp = document.getElementById('share-url-display');
+        if (inp) {
+          inp.focus();
+          inp.select();
+          inp.setSelectionRange(0, text.length);
+          document.execCommand('copy');
+          cb();
+        }
+      } catch (e) {
+        showReactionToast('Pilih link di atas lalu tekan Ctrl+C untuk menyalin.', 'bg-[#FFE600]');
       }
     }
 
