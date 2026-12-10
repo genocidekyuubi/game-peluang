@@ -352,31 +352,59 @@
       position: absolute;
       width: 84px;
       height: 84px;
-      border-radius: 16px;
-      border: 3.5px solid #18181B;
-      background: radial-gradient(circle at 28% 24%, #ffffff 0%, #f4f4f5 62%, #d4d4d8 100%);
-      box-shadow: inset 0 4px 8px rgba(255,255,255,0.9), inset 0 -5px 10px rgba(24,24,27,0.16);
+      border-radius: 17px;
+      border: 2.5px solid #27272A;
+      background: radial-gradient(circle at 28% 22%, #ffffff 0%, #faf9f5 52%, #e7e5dd 85%, #d6d3c8 100%);
+      box-shadow:
+        inset 0 5px 10px rgba(255,255,255,0.95),
+        inset 0 -6px 12px rgba(24,24,27,0.22),
+        inset 3px 0 6px rgba(255,255,255,0.5),
+        inset -3px 0 8px rgba(24,24,27,0.14);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      padding: 11px;
+      padding: 12px;
       gap: 4px;
       backface-visibility: hidden;
     }
     .cube-face.highlight-face {
-      background: radial-gradient(circle at 28% 24%, #ecfccb 0%, #bef264 65%, #84cc16 100%);
+      background: radial-gradient(circle at 28% 22%, #f7fee7 0%, #d9f99d 48%, #a3e635 86%, #65a30d 100%);
+      border-color: #14532D;
+      box-shadow:
+        inset 0 5px 10px rgba(255,255,255,0.9),
+        inset 0 -5px 10px rgba(20,83,45,0.28),
+        0 0 14px rgba(132,204,22,0.45);
     }
     .cube-pip {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #52525b 0%, #18181b 70%);
-      box-shadow: inset 0 2px 3px rgba(0,0,0,0.6), 0 1px 1px rgba(255,255,255,0.8);
+      background: radial-gradient(circle at 62% 66%, #3f3f46 0%, #18181b 55%, #09090b 100%);
+      box-shadow: inset 0 3px 4px rgba(0,0,0,0.88), 0 1.5px 1px rgba(255,255,255,0.92);
       align-self: center;
       justify-self: center;
     }
     .cube-pip.red-pip {
-      background: radial-gradient(circle at 35% 35%, #fb7185 0%, #e11d48 70%);
+      background: radial-gradient(circle at 62% 66%, #f43f5e 0%, #be123c 55%, #881337 100%);
+      box-shadow: inset 0 3px 4px rgba(69,10,10,0.85), 0 1.5px 1px rgba(255,255,255,0.92);
+    }
+    .die-table-felt {
+      width: 132px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #059669 0%, #047857 62%, #064e3b 100%);
+      border: 3px solid #18181B;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.35), 0 5px 0 #18181B;
+      margin-top: -12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .die-table-shadow {
+      width: 78px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(9,9,11,0.52) 0%, rgba(9,9,11,0) 72%);
     }
     .cube-f1 { transform: rotateY(0deg) translateZ(42px); }
     .cube-f2 { transform: rotateY(90deg) translateZ(42px); }
@@ -688,7 +716,7 @@
             <path d="M50 50 L50 88 A38 38 0 0 1 12 50 Z" fill="#00E5FF" stroke="#18181B" stroke-width="4.5"/>
             <path d="M50 50 L12 50 A38 38 0 0 1 50 12 Z" fill="#FFE600" stroke="#18181B" stroke-width="4.5"/>
             <circle cx="50" cy="50" r="10" fill="#18181B"/>
-            <polygon points="50,2 43,16 57,16" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+            <polygon points="50,20 42,4 58,4" fill="#FFFFFF" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/>
           </svg>
         </div>
 
@@ -758,6 +786,9 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
+                  <button onclick="openShopModal()" class="nb-btn bg-[#A3FF12] text-zinc-900 px-3 py-2 text-xs sm:text-sm" title="Tukar Koin untuk beli Booster!">
+                    🛒 Toko Booster
+                  </button>
                   <button onclick="openResetProgressModal()" class="nb-btn bg-[#FFE600] text-zinc-900 px-3 py-2 text-xs sm:text-sm" title="Reset Pos tertentu atau Reset Semua Progres">
                     🧹 Reset Progres
                   </button>
@@ -774,16 +805,16 @@
                 </div>
                 <div class="bg-[#FFFDF5] border-2 border-zinc-900 rounded-xl p-2 text-center">
                   <div class="text-[10px] font-extrabold text-zinc-500 uppercase">Bintang</div>
-                  <div id="lobby-stat-stars" class="font-display font-extrabold text-lg text-amber-500">0 / 12 ⭐</div>
+                  <div id="lobby-stat-stars" class="font-display font-extrabold text-lg text-amber-500">0 / 18 ⭐</div>
                 </div>
                 <div class="bg-[#FFFDF5] border-2 border-zinc-900 rounded-xl p-2 text-center">
                   <div class="text-[10px] font-extrabold text-zinc-500 uppercase">Nyawa</div>
                   <div id="lobby-stat-lives" class="font-display font-extrabold text-lg text-rose-600">5 ❤️</div>
                 </div>
-                <div class="bg-[#FFFDF5] border-2 border-zinc-900 rounded-xl p-2 text-center">
-                  <div class="text-[10px] font-extrabold text-zinc-500 uppercase">Koin</div>
-                  <div id="lobby-stat-coins" class="font-display font-extrabold text-lg text-emerald-600">0 🪙</div>
-                </div>
+                <button onclick="openShopModal()" title="Klik untuk belanja Booster pakai Koin!" class="bg-[#F2FFE0] hover:bg-[#A3FF12] border-2 border-zinc-900 rounded-xl p-2 text-center transition cursor-pointer">
+                  <div class="text-[10px] font-extrabold text-zinc-700 uppercase">Koin (Belanja 🛒)</div>
+                  <div id="lobby-stat-coins" class="font-display font-extrabold text-lg text-emerald-700">0 🪙</div>
+                </button>
               </div>
             </div>
           </div>
@@ -837,11 +868,11 @@
         </div>
       </div>
 
-      <!-- 4 LEVEL WORLDS — CANDY CRUSH WINDING ROUTE MAP -->
+      <!-- 6 LEVEL WORLDS — CANDY CRUSH WINDING ROUTE MAP -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="font-display font-extrabold text-xl sm:text-2xl flex items-center gap-2">
-            <span>🗺️</span> Peta Petualangan Peluang (4 Pos Tantangan)
+            <span>🗺️</span> Peta Petualangan Peluang (6 Pos Bertahap: Dasar → Pro!)
           </h2>
           <div id="lobby-badges-strip" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -914,6 +945,11 @@
             <span>🏆</span>
             <span id="hud-score" class="text-purple-700">0</span>
           </div>
+          <!-- Coins (Click to open Booster Shop!) -->
+          <button onclick="openShopModal()" class="flex items-center gap-1 bg-emerald-50 hover:bg-[#A3FF12] border-2 border-zinc-900 rounded-xl px-3 py-1.5 font-extrabold text-sm transition cursor-pointer" title="Saldo Koin — Klik untuk beli Booster!">
+            <span>🪙</span>
+            <span id="hud-coins" class="text-emerald-700">0</span>
+          </button>
           <!-- Combo -->
           <div id="hud-combo-box" class="flex items-center gap-1 bg-amber-100 border-2 border-zinc-900 rounded-xl px-3 py-1.5 font-extrabold text-sm" title="Combo Streak">
             <span>🔥</span>
@@ -988,7 +1024,12 @@
       <!-- BOOSTER BAR -->
       <div class="nb-card-sm bg-white p-3.5 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-600">⚡ Booster Bantuan</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-600">⚡ Booster Bantuan</span>
+            <button onclick="openShopModal()" class="px-2.5 py-1 rounded-lg bg-[#A3FF12] hover:brightness-105 border-2 border-zinc-900 text-[11px] font-extrabold shadow-[2px_2px_0_#18181b] transition">
+              🛒 Beli Booster pakai Koin (<span id="bar-shop-coins">0</span> 🪙)
+            </button>
+          </div>
           <span id="quiz-progress-text" class="text-xs font-extrabold text-purple-700">Terjawab: 0 / 10</span>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
@@ -1075,10 +1116,13 @@
             🔎 Review Semua Jawaban Salah (<span id="review-wrong-count">0</span>)
           </button>
           <button id="btn-next-level" onclick="startNextLevelFromResult()" class="hidden nb-btn bg-[#A3FF12] px-5 py-3 text-sm sm:text-base">
-            🚀 Lanjut Level Berikutnya
+            🚀 Lanjut Pos Berikutnya
+          </button>
+          <button onclick="openShopModal()" class="nb-btn bg-emerald-200 px-4 py-3 text-sm sm:text-base">
+            🛒 Toko Booster (🪙)
           </button>
           <button onclick="retryCurrentLevel()" class="nb-btn bg-[#FFE600] px-5 py-3 text-sm sm:text-base">
-            🔁 Main Ulang Level Ini
+            🔁 Main Ulang Pos Ini
           </button>
           <button onclick="window.print()" class="nb-btn bg-[#00E5FF] px-4 py-3 text-sm sm:text-base">
             🖨️ Cetak Sertifikat
@@ -1136,9 +1180,20 @@
       <!-- 3. Langkah Pengerjaan Detail -->
       <div class="bg-blue-50/70 border-[2.5px] border-zinc-900 rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
-          <span>📝</span> Langkah Pengerjaan Detail (Step-by-Step)
+          <span>📝</span> Langkah Pengerjaan Detail (Cara Biasa — Step-by-Step)
         </div>
         <ol id="fb-steps-list" class="space-y-2 text-sm sm:text-base font-semibold text-zinc-800 list-none pl-0"></ol>
+      </div>
+
+      <!-- 3B. Trik Super Cepat Step-by-Step & Kenapa Bisa Begitu (Shown when available!) -->
+      <div id="fb-quicktrick-wrap" class="hidden bg-emerald-50 border-[2.5px] border-emerald-700 rounded-2xl p-4 space-y-2.5 shadow-[4px_4px_0_#15803d]">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+            <span>⚡</span> Trik Super Cepat Sir Junaedy (Step-by-Step &amp; Kenapa Bisa Begitu!)
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">JURUS SAT-SET</span>
+        </div>
+        <ol id="fb-quicktrick-list" class="space-y-2 text-sm sm:text-base font-semibold text-zinc-800 list-none pl-0"></ol>
       </div>
 
       <!-- 4. Catatan Sir Junaedy -->
@@ -1189,9 +1244,9 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
         <div class="nb-card-sm p-4 bg-[#FFFDF5]">
-          <div class="text-xl mb-1">🎯 1. Alur Permainan &amp; 4 Level</div>
+          <div class="text-xl mb-1">🎯 1. Alur Permainan &amp; 6 Pos Bertahap</div>
           <p class="font-medium text-zinc-700 leading-relaxed">
-            Isi namamu dulu, lalu jelajahi <strong>4 Pos Petualangan Peluang</strong> (masing-masing 10 soal acak): <em>Zona Chill &amp; Vibing</em>, <em>Mode Slay &amp; Glow Up</em>, <em>Arena Gacor No Debat</em>, hingga <em>Puncak Aura +9999</em>. Klik nomor 1–10 di atas soal untuk pindah bebas!
+            Daftar pakai nama + password pribadimu, lalu jelajahi <strong>6 Pos Petualangan Peluang</strong> secara berurutan dari yang paling dasar banget (<em>Start Santuy</em>) sampai <em>Puncak Aura +9999</em>! Klik nomor 1–10 di atas soal untuk pindah bebas.
           </p>
         </div>
 
@@ -1210,12 +1265,13 @@
         </div>
 
         <div class="nb-card-sm p-4 bg-[#E6FCFF]">
-          <div class="text-xl mb-1">⚡ 4. Empat Booster Sakti</div>
+          <div class="text-xl mb-1">⚡ 4. Empat Booster Sakti &amp; Toko Koin 🪙</div>
           <ul class="font-medium text-zinc-700 space-y-1 list-disc pl-4">
             <li><strong>50:50:</strong> Hapus 2 opsi salah.</li>
             <li><strong>Bisikan Rumus:</strong> Bocoran rumus tanpa kasih jawaban akhir.</li>
             <li><strong>+1 Nyawa:</strong> Tambah nyawa saat kritis.</li>
-            <li><strong>Reroll Soal:</strong> Ganti angka soal dengan variasi baru.</li>
+            <li><strong>Reroll Soal:</strong> Ganti angka soal di kesulitan yang sama.</li>
+            <li><strong>🛒 Toko Booster:</strong> Tukar <strong>Koin 🪙</strong> hasil menjawab benar untuk membeli tambahan Booster kapan saja!</li>
           </ul>
         </div>
       </div>
@@ -1455,6 +1511,22 @@
               </div>
             </div>
 
+            <!-- Draw Count Selector (1, 2, or 3 Balls!) -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold uppercase text-zinc-600">Jumlah Bola Diambil Sekaligus:</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="bag-count-1" onclick="setBagDrawCount(1)" class="nb-btn bg-[#FFE600] px-2 py-2 text-xs">
+                  1 Bola
+                </button>
+                <button id="bag-count-2" onclick="setBagDrawCount(2)" class="nb-btn bg-white px-2 py-2 text-xs">
+                  2 Bola
+                </button>
+                <button id="bag-count-3" onclick="setBagDrawCount(3)" class="nb-btn bg-white px-2 py-2 text-xs">
+                  3 Bola
+                </button>
+              </div>
+            </div>
+
             <!-- Mode Toggle -->
             <div class="space-y-1.5">
               <div class="text-xs font-extrabold uppercase text-zinc-600">Mode Pengambilan:</div>
@@ -1470,8 +1542,8 @@
 
             <!-- Action Buttons -->
             <div class="flex gap-2 pt-1">
-              <button onclick="drawMarbleSim()" class="nb-btn bg-[#A3FF12] flex-1 py-2.5 text-sm">
-                ✋ Ambil Acak!
+              <button id="btn-draw-marble-sim" onclick="drawMarbleSim()" class="nb-btn bg-[#A3FF12] flex-1 py-2.5 text-sm">
+                ✋ Ambil 1 Bola Acak!
               </button>
               <button onclick="resetBagSim()" class="nb-btn bg-zinc-200 px-4 py-2.5 text-sm">
                 Reset Kantong
@@ -1487,11 +1559,12 @@
                 <span id="bag-total-pill" class="nb-badge bg-[#FFE600] px-2.5 py-0.5 text-xs">Total: 10</span>
               </div>
               <div id="bag-svg-display" class="flex justify-center py-1"></div>
+              <div id="bag-last-draw-banner" class="hidden mt-1.5 text-center bg-amber-50 border-2 border-zinc-900 rounded-xl px-3 py-1.5 text-xs font-extrabold text-zinc-900"></div>
             </div>
 
             <!-- Live Probabilities -->
             <div class="bg-[#FFFDF5] border-2 border-zinc-900 rounded-xl p-3 space-y-2">
-              <div class="text-xs font-extrabold uppercase text-zinc-600">Peluang Ambil Berikutnya:</div>
+              <div id="bag-prob-title" class="text-xs font-extrabold uppercase text-zinc-600">Peluang Ambil 1 Bola Berikutnya:</div>
               <div id="bag-live-probs" class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm font-extrabold"></div>
             </div>
 
@@ -1768,6 +1841,53 @@
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeModal('modal-delete-user')" class="nb-btn bg-zinc-100 px-4 py-2 text-sm">Batal</button>
         <button onclick="confirmDeleteUser()" class="nb-btn bg-[#FF3B5C] text-white px-4 py-2 text-sm">Ya, Hapus User 🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 12: TOKO BOOSTER (TUKAR KOIN!) ==================== -->
+  <div id="modal-shop" class="modal-backdrop hidden">
+    <div class="nb-card bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-5 animate-pop my-auto">
+      <div class="flex items-center justify-between border-b-2 border-zinc-200 pb-3">
+        <div>
+          <span class="nb-badge bg-[#A3FF12] px-3 py-0.5 text-xs">TUKAR KOIN HASIL MAIN!</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-1">🛒 Toko Booster Sir Junaedy</h3>
+        </div>
+        <button onclick="closeModal('modal-shop')" class="nb-btn bg-zinc-100 px-3 py-1.5 text-sm">✕</button>
+      </div>
+
+      <!-- Coin Balance Banner -->
+      <div class="bg-gradient-to-r from-[#FFE600] to-[#A3FF12] border-[2.5px] border-zinc-900 rounded-2xl p-4 shadow-[4px_4px_0_#18181b] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-extrabold uppercase text-zinc-800">Saldo Koin Kamu Saat Ini</div>
+          <div id="shop-coins-balance" class="font-display font-extrabold text-3xl text-zinc-900">0 🪙</div>
+        </div>
+        <div class="text-xs font-bold text-zinc-800 max-w-xs">
+          💡 Jawab soal dengan benar &amp; bangun Combo Streak untuk panen koin lebih banyak!
+        </div>
+      </div>
+
+      <div id="shop-vip-banner" class="hidden bg-purple-100 border-2 border-purple-700 rounded-xl p-3 text-xs font-extrabold text-purple-900">
+        👑 Mode VIP Aktif: Semua boostermu sudah terisi 99x gratis!
+      </div>
+
+      <!-- Shop Items Grid -->
+      <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+      <!-- Combo Bundle -->
+      <div class="nb-card-sm bg-gradient-to-r from-[#FFF8CC] to-[#FFD6E7] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <div class="inline-block px-2 py-0.5 rounded-full bg-[#FF4D8D] text-white text-[10px] font-extrabold mb-1">🔥 PALING HEMAT (HEMAT 25 KOIN!)</div>
+          <div class="font-display font-extrabold text-base sm:text-lg">🎁 Paket Kombo Sultan (+1 Semua Booster)</div>
+          <p class="text-xs font-semibold text-zinc-700">Dapat sekaligus: +1 ✂️ 50:50, +1 💡 Hint, +1 ❤️ Nyawa, dan +1 🔄 Reroll!</p>
+        </div>
+        <button id="shop-buy-bundle" onclick="buyBooster('bundle')" class="nb-btn bg-[#FFE600] px-4 py-2.5 text-sm shrink-0 w-full sm:w-auto">
+          Beli 130 🪙
+        </button>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="closeModal('modal-shop')" class="nb-btn bg-zinc-100 px-5 py-2 text-sm">Tutup Toko</button>
       </div>
     </div>
   </div>
@@ -2693,43 +2813,80 @@
       </svg>`;
     }
 
+    function svgRealisticIsometricDieGroup(topVal, cx, cy, R = 28, hi = false, uid = 1) {
+      // Authentic real-world 3D isometric die with valid opposite-faces-sum-to-7 neighbors & perspective pips on all 3 faces!
+      const neighbors = { 1: [2, 3], 2: [3, 1], 3: [1, 2], 4: [5, 6], 5: [6, 4], 6: [4, 5] };
+      const [leftVal, rightVal] = neighbors[topVal] || [2, 3];
+      const pipCoords = {
+        1: [[0.5, 0.5]],
+        2: [[0.26, 0.26], [0.74, 0.74]],
+        3: [[0.24, 0.24], [0.5, 0.5], [0.76, 0.76]],
+        4: [[0.26, 0.26], [0.74, 0.26], [0.26, 0.74], [0.74, 0.74]],
+        5: [[0.24, 0.24], [0.76, 0.24], [0.5, 0.5], [0.24, 0.76], [0.76, 0.76]],
+        6: [[0.26, 0.21], [0.74, 0.21], [0.26, 0.5], [0.74, 0.5], [0.26, 0.79], [0.74, 0.79]]
+      };
+
+      const dx = 0.866 * R;
+      const dy = 0.5 * R;
+      const topPts = `${cx},${cy - R} ${cx + dx},${cy - dy} ${cx},${cy} ${cx - dx},${cy - dy}`;
+      const leftPts = `${cx - dx},${cy - dy} ${cx},${cy} ${cx},${cy + R} ${cx - dx},${cy + dy}`;
+      const rightPts = `${cx},${cy} ${cx + dx},${cy - dy} ${cx + dx},${cy + dy} ${cx},${cy + R}`;
+
+      const topFill = hi ? '#DCFCE7' : '#FFFFFF';
+      const leftFill = hi ? '#86EFAC' : '#ECEAE2';
+      const rightFill = hi ? '#22C55E' : '#CFCBC0';
+      const stroke = hi ? '#14532D' : '#27272A';
+
+      const pipColor = (v) => (v === 1 || v === 4) ? '#DC2626' : '#18181B';
+      const pipRim = (v) => (v === 1 || v === 4) ? '#7F1D1D' : '#09090B';
+
+      let pipsSvg = '';
+      // Top Face Pips (flat isometric ellipse)
+      (pipCoords[topVal] || []).forEach(([u, v]) => {
+        const px = cx + (u - v) * dx;
+        const py = cy - R + (u + v) * dy;
+        pipsSvg += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(R*0.145).toFixed(1)}" ry="${(R*0.088).toFixed(1)}" fill="${pipColor(topVal)}" stroke="${pipRim(topVal)}" stroke-width="0.9"/>`;
+      });
+      // Left-Front Face Pips (tilted +30deg)
+      (pipCoords[leftVal] || []).forEach(([u, v]) => {
+        const px = cx + (-1 + u) * dx;
+        const py = cy + (-0.5 + 0.5 * u + v) * R;
+        pipsSvg += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(R*0.09).toFixed(1)}" ry="${(R*0.125).toFixed(1)}" transform="rotate(-28 ${px.toFixed(1)} ${py.toFixed(1)})" fill="${pipColor(leftVal)}" fill-opacity="0.88"/>`;
+      });
+      // Right-Front Face Pips (tilted -30deg)
+      (pipCoords[rightVal] || []).forEach(([u, v]) => {
+        const px = cx + u * dx;
+        const py = cy + (-0.5 * u + v) * R;
+        pipsSvg += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(R*0.09).toFixed(1)}" ry="${(R*0.125).toFixed(1)}" transform="rotate(28 ${px.toFixed(1)} ${py.toFixed(1)})" fill="${pipColor(rightVal)}" fill-opacity="0.78"/>`;
+      });
+
+      return `<g>
+        <!-- Real-world 3D Isometric Cube Faces -->
+        <polygon points="${leftPts}" fill="${leftFill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="${rightPts}" fill="${rightFill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="${topPts}" fill="${topFill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Subtle specular edge highlight on top ridges -->
+        <polyline points="${cx - dx + 2},${cy - dy} ${cx},${cy - 1} ${cx + dx - 2},${cy - dy}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.7"/>
+        ${pipsSvg}
+      </g>`;
+    }
+
     function svgSingleDie(matchingFaces) {
-      // 3D Isometric Extruded Dice Blocks! Matching faces levitate upward with emerald 3D bevels
+      // 6 Realistic Real-World 3D Isometric Dice showing each outcome 1..6 on the TOP face!
       const uid = ++svgUidCounter;
       const set = new Set(matchingFaces);
       let items = '';
       for (let i = 1; i <= 6; i++) {
         const hi = set.has(i);
-        const x = 16 + (i - 1) * 70;
-        const liftY = hi ? 14 : 24;
-        const pips = {
-          1: [[25,25]],
-          2: [[14,14],[36,36]],
-          3: [[14,14],[25,25],[36,36]],
-          4: [[14,14],[36,14],[14,36],[36,36]],
-          5: [[14,14],[36,14],[25,25],[14,36],[36,36]],
-          6: [[14,12],[36,12],[14,25],[36,25],[14,38],[36,38]]
-        }[i];
-        const topColor = hi ? '#DCFCE7' : '#F4F4F5';
-        const sideColor = hi ? '#16A34A' : '#A1A1AA';
-        const faceFill = hi ? `url(#gTileGreen_${uid})` : `url(#gTileWhite_${uid})`;
-        const stroke = hi ? '#14532D' : '#18181B';
+        const cx = 42 + (i - 1) * 76;
+        const cy = hi ? 44 : 54;
         items += `<g>
-          <ellipse cx="${x + 28}" cy="86" rx="23" ry="6" fill="#18181B" fill-opacity="${hi ? '0.26' : '0.14'}"/>
-          <g transform="translate(${x}, ${liftY})">
-            <!-- Top 3D Extruded Face -->
-            <polygon points="4,0 13,-9 59,-9 50,0" fill="${topColor}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-            <!-- Right 3D Extruded Face -->
-            <polygon points="50,0 59,-9 59,41 50,50" fill="${sideColor}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-            <!-- Front Face -->
-            <rect x="0" y="0" width="50" height="50" rx="8" fill="${faceFill}" stroke="${stroke}" stroke-width="2.6"/>
-            <rect x="4" y="4" width="42" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45"/>
-            ${pips.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="4.5" fill="#18181B"/>`).join('')}
-          </g>
-          <text x="${x + 27}" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="${hi ? '#15803D' : '#71717A'}">${hi ? '✓ ' + i : i}</text>
+          <ellipse cx="${cx}" cy="92" rx="24" ry="7" fill="#18181B" fill-opacity="${hi ? '0.26' : '0.15'}"/>
+          ${svgRealisticIsometricDieGroup(i, cx, cy, 29, hi, uid)}
+          <text x="${cx}" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="${hi ? '#15803D' : '#71717A'}">${hi ? '✓ ' + i : i}</text>
         </g>`;
       }
-      return `<svg width="444" height="116" viewBox="0 0 444 116" class="max-w-full h-auto">
+      return `<svg width="464" height="124" viewBox="0 0 464 124" class="max-w-full h-auto">
         ${svg3DDefs(uid)}
         ${items}
       </svg>`;
@@ -3080,8 +3237,9 @@
       // 3D Center Hub
       svg += `<circle cx="${cx}" cy="${cy + 3}" r="15" fill="#09090B"/>`;
       svg += `<circle cx="${cx}" cy="${cy}" r="15" fill="#27272A" stroke="#FFE600" stroke-width="3"/>`;
-      // 3D Metallic Pointer
-      svg += `<polygon points="${cx},6 ${cx-10},26 ${cx+10},26" fill="url(#gCoinA_${uid})" stroke="#18181B" stroke-width="2.4" filter="url(#ds3d_${uid})"/>`;
+      // 3D Metallic Pointer (Tip pointing DOWNWARD into the wheel!)
+      svg += `<polygon points="${cx},32 ${cx-12},7 ${cx+12},7" fill="url(#gCoinA_${uid})" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" filter="url(#ds3d_${uid})"/>`;
+      svg += `<circle cx="${cx}" cy="13" r="3.2" fill="#18181B"/>`;
 
       // Legend on right
       let ly = 44;
@@ -3113,11 +3271,304 @@
     }
 
     /* =========================================================================
-       5. ALGORITHMIC QUESTION GENERATOR (24 TEMPLATES ACROSS 4 LEVELS)
+       5. ALGORITHMIC QUESTION GENERATOR (30+ TEMPLATES ACROSS 6 PROGRESSIVE POS)
     ========================================================================= */
     const PRIMES_UP_TO_20 = new Set([2, 3, 5, 7, 11, 13, 17, 19]);
+    const TOTAL_LEVELS = 6;
+    const ALL_LEVELS = [1, 2, 3, 4, 5, 6];
 
-    // ---------- LEVEL 1: PEMANASAN (DASAR) ----------
+    // ---------- POS 1: START SANTUY — KENALAN DULU (PALING DASAR!) ----------
+    function genP1CertainImpossible() {
+      const cases = [
+        {
+          text: `Sebuah dadu biasa (bernomor 1 sampai 6) dilempar satu kali. Berapakah peluang munculnya <strong>mata dadu 7</strong>?`,
+          ans: 0, dist: [1, 6, 7], labelA: 'Mustahil = 0', labelB: 'Semua hasil = {1..6}',
+          svg: svgSingleDie([]),
+          steps: [
+            `<strong>Kenali Ruang Sampel:</strong> Mata dadu biasa hanya berisi angka {1, 2, 3, 4, 5, 6}.`,
+            `<strong>Cek Kejadian:</strong> Tidak ada angka 7 pada dadu, jadi banyak titik sampel n(A) = <strong>0</strong>.`,
+            `<strong>Kesimpulan:</strong> Kejadian yang tidak mungkin terjadi (mustahil) selalu bernilai peluang <strong>0</strong>.`
+          ],
+          quickTrick: [
+            `<strong>Kenapa langsung 0?</strong> Peluang itu seperti persentase kemungkinan: kalau <strong>0% (mustahil)</strong> nilainya <strong>0</strong>, kalau <strong>100% (pasti terjadi)</strong> nilainya <strong>1</strong>.`,
+            `Karena mata dadu cuma 1–6, muncul angka 7 itu mustahil → langsung jawab <strong>0</strong> tanpa perlu menghitung!`
+          ],
+          tip: `Hafal cepat: Mustahil = 0, Pasti terjadi = 1. Nilai peluang tidak pernah kurang dari 0 atau lebih dari 1!`
+        },
+        {
+          text: `Sebuah dadu biasa (bernomor 1 sampai 6) dilempar satu kali. Berapakah peluang munculnya <strong>mata dadu kurang dari 7</strong>?`,
+          ans: 1, dist: [0, 6, 5], labelA: 'Pasti = 1 (6/6)', labelB: '',
+          svg: svgSingleDie([1,2,3,4,5,6]),
+          steps: [
+            `<strong>Kenali Ruang Sampel:</strong> Semua sisi dadu adalah {1, 2, 3, 4, 5, 6} → n(S) = 6.`,
+            `<strong>Cek Kejadian:</strong> Semua angka 1, 2, 3, 4, 5, 6 semuanya kurang dari 7 → n(A) = 6.`,
+            `<strong>Substitusi:</strong> P(A) = ${rawFracHTML(6, 6)} = <strong>1</strong> (kejadian pasti!).`
+          ],
+          quickTrick: [
+            `<strong>Kenapa langsung 1?</strong> Karena angka berapa pun yang keluar dari dadu (1 sampai 6) <strong>PASTI</strong> kurang dari 7!`,
+            `Kejadian yang 100% pasti terjadi nilai peluangnya selalu tepat <strong>1</strong>.`
+          ],
+          tip: `Jika semua anggota ruang sampel memenuhi syarat (n(A) = n(S)), maka P(A) = 1 (kejadian pasti)!`
+        },
+        {
+          text: `Di dalam sebuah kantong hanya berisi <strong>5 bola Merah</strong> (tidak ada warna lain). Jika diambil 1 bola acak, berapakah peluang terambil <strong>bola Biru</strong>?`,
+          ans: 0, dist: [1, 5, 2],
+          svg: svgMarbleBag([{ colorName: 'Merah', count: 5 }], [], 'Semua bola Merah (Biru = 0)'),
+          steps: [
+            `<strong>Diketahui:</strong> Di dalam kantong hanya ada 5 bola Merah, bola Biru = <strong>0</strong>.`,
+            `<strong>Substitusi Rumus:</strong> P(Biru) = ${rawFracHTML(0, 5)} = <strong>0</strong>.`
+          ],
+          quickTrick: [
+            `<strong>Kenapa langsung 0?</strong> Kamu tidak mungkin mengambil bola Biru dari kantong yang tidak ada bola Birunya!`,
+            `Mustahil terjadi → nilai peluang selalu <strong>0</strong>.`
+          ],
+          tip: `Nol dibagi angka berapa pun (selain nol) hasilnya selalu 0 — artinya kejadian mustahil!`
+        },
+        {
+          text: `Di dalam sebuah kantong hanya berisi <strong>6 kelereng Hijau</strong> (semuanya hijau). Jika diambil 1 kelereng dengan mata tertutup, berapakah peluang terambil <strong>kelereng Hijau</strong>?`,
+          ans: 1, dist: [0, 6, 3],
+          svg: svgMarbleBag([{ colorName: 'Hijau', count: 6, highlight: true }], [], 'Semua bola Hijau (6/6 = 1)'),
+          steps: [
+            `<strong>Diketahui:</strong> Total kelereng n(S) = 6, kelereng Hijau n(A) = 6.`,
+            `<strong>Substitusi Rumus:</strong> P(Hijau) = ${rawFracHTML(6, 6)} = <strong>1</strong>.`
+          ],
+          quickTrick: [
+            `<strong>Kenapa langsung 1?</strong> Karena isi kantong cuma warna Hijau, bola mana pun yang kamu ambil <strong>100% PASTI Hijau</strong>!`,
+            `Peluang kejadian pasti selalu tepat <strong>1</strong>.`
+          ],
+          tip: `Kejadian pasti selalu bernilai 1, jangan tertukar dengan banyaknya bola (6)!`
+        }
+      ];
+      const c = pick(cases);
+      return {
+        topic: 'Konsep Dasar: Mustahil (0) vs Pasti (1)',
+        text: c.text,
+        options: buildNumberOptions(c.ans, c.dist),
+        correctDisplay: `<span>${c.ans}</span>`,
+        svg: c.svg,
+        hint: `Tanyakan ke dirimu: apakah kejadian ini MUSTAHIL terjadi (peluang = 0) atau PASTI terjadi (peluang = 1)?`,
+        steps: c.steps,
+        quickTrick: c.quickTrick,
+        tip: c.tip
+      };
+    }
+
+    function genP1BasicSampleSpace() {
+      const a = randInt(2, 6), b = randInt(2, 6);
+      const cardsN = pick([5, 8, 10, 12]);
+      const cases = [
+        {
+          text: `Pada percobaan melempar <strong>1 buah dadu bersisi 6</strong>, berapakah banyaknya seluruh hasil yang mungkin terjadi atau <strong>ruang sampel n(S)</strong>?`,
+          ans: 6, dist: [1, 3, 12, 36],
+          svg: svgSingleDie([1,2,3,4,5,6]),
+          steps: [
+            `<strong>Pengertian Ruang Sampel:</strong> Semua kemungkinan hasil yang bisa muncul saat percobaan dilakukan.`,
+            `<strong>Daftar Hasil 1 Dadu:</strong> S = {1, 2, 3, 4, 5, 6}.`,
+            `<strong>Hitung Jumlahnya:</strong> Ada <strong>6</strong> kemungkinan → n(S) = <strong>6</strong>.`
+          ],
+          tip: `n(S) selalu berarti "banyaknya SELURUH kemungkinan hasil" dari percobaan tersebut!`
+        },
+        {
+          text: `Di dalam sebuah kotak terdapat <strong>${a} bola Merah</strong> dan <strong>${b} bola Biru</strong>. Jika diambil 1 bola secara acak, berapakah banyaknya ruang sampel <strong>n(S)</strong>?`,
+          ans: a + b, dist: [a, b, a * b, Math.abs(a - b) + 1],
+          svg: svgMarbleBag([{ colorName: 'Merah', count: a, highlight: true }, { colorName: 'Biru', count: b, highlight: true }]),
+          steps: [
+            `<strong>Diketahui:</strong> Bola Merah = ${a}, Bola Biru = ${b}.`,
+            `<strong>Ruang Sampel n(S):</strong> Jumlahkan SEMUA bola yang ada di kotak = ${a} + ${b} = <strong>${a + b}</strong>.`
+          ],
+          tip: `Ruang sampel kantong/kotak untuk ambil 1 benda adalah TOTAL seluruh benda di dalamnya (${a} + ${b})!`
+        },
+        {
+          text: `Tersedia kartu bernomor <strong>1 sampai ${cardsN}</strong>. Jika diambil 1 kartu acak, berapakah banyaknya ruang sampel <strong>n(S)</strong>?`,
+          ans: cardsN, dist: [cardsN - 1, cardsN + 1, Math.floor(cardsN / 2), cardsN * 2],
+          svg: svgNumberedCards(cardsN, () => true),
+          steps: [
+            `<strong>Daftar Semua Kartu:</strong> S = {1, 2, 3, ..., ${cardsN}}.`,
+            `<strong>Hitung Jumlahnya:</strong> Banyak seluruh kartu adalah <strong>${cardsN}</strong> → n(S) = <strong>${cardsN}</strong>.`
+          ],
+          tip: `Untuk kartu bernomor urut mulai dari 1 sampai N, banyaknya kartu selalu tepat N!`
+        }
+      ];
+      const c = pick(cases);
+      return {
+        topic: 'Mengenal Ruang Sampel n(S)',
+        text: c.text,
+        options: buildNumberOptions(c.ans, c.dist),
+        correctDisplay: `<span>${c.ans}</span>`,
+        svg: c.svg,
+        hint: `Ruang sampel n(S) artinya: hitung SEMUA kemungkinan hasil yang bisa keluar!`,
+        steps: c.steps,
+        tip: c.tip
+      };
+    }
+
+    function genP1CountEventPoints() {
+      const variants = [
+        {
+          text: `Pada pelemparan 1 dadu (angka 1 sampai 6), berapakah banyaknya <strong>titik sampel n(A)</strong> untuk kejadian muncul <strong>mata dadu genap</strong>?`,
+          matches: [2,4,6],
+          svg: svgSingleDie([2,4,6]),
+          desc: 'angka genap dari {1..6} adalah {2, 4, 6}',
+          dist: [2, 4, 6, 1]
+        },
+        {
+          text: `Pada pelemparan 1 dadu (angka 1 sampai 6), berapakah banyaknya <strong>titik sampel n(A)</strong> untuk kejadian muncul <strong>mata dadu lebih dari 4</strong>?`,
+          matches: [5,6],
+          svg: svgSingleDie([5,6]),
+          desc: 'angka lebih dari 4 adalah {5, 6} (angka 4 tidak ikut!)',
+          dist: [3, 4, 1, 6]
+        },
+        {
+          text: `Dari kartu bernomor <strong>1 sampai 10</strong>, berapakah banyaknya kartu yang bernomor <strong>kelipatan 3</strong> (yaitu n(A))?`,
+          matches: [3,6,9],
+          svg: svgNumberedCards(10, x => x % 3 === 0),
+          desc: 'kelipatan 3 antara 1 sampai 10 adalah {3, 6, 9}',
+          dist: [2, 4, 5, 10]
+        },
+        {
+          text: `Pada pelemparan 1 dadu (angka 1 sampai 6), berapakah banyaknya <strong>titik sampel n(A)</strong> untuk kejadian muncul <strong>mata dadu kurang dari 4</strong>?`,
+          matches: [1,2,3],
+          svg: svgSingleDie([1,2,3]),
+          desc: 'angka kurang dari 4 adalah {1, 2, 3}',
+          dist: [4, 2, 5, 6]
+        }
+      ];
+      const v = pick(variants);
+      const ans = v.matches.length;
+      return {
+        topic: 'Menghitung Titik Sampel n(A)',
+        text: v.text,
+        options: buildNumberOptions(ans, v.dist),
+        correctDisplay: `<span>${ans}</span>`,
+        svg: v.svg,
+        hint: `Sebutkan satu per satu angka yang memenuhi syarat, lalu hitung ada berapa banyak angkanya!`,
+        steps: [
+          `<strong>Daftar Anggota Kejadian A:</strong> ${v.desc}.`,
+          `<strong>Hitung Banyaknya:</strong> Total ada <strong>${ans}</strong> anggota → <strong>n(A) = ${ans}</strong>.`
+        ],
+        tip: `Soal ini baru menanyakan BANYAKNYA titik sampel n(A) (bilangan bulat), belum berupa pecahan peluang P(A)!`
+      };
+    }
+
+    function genP1SimpleSingleOutcome() {
+      const mode = pick(['coin', 'die', 'card']);
+      if (mode === 'coin') {
+        const side = pick(['Angka (A)', 'Gambar (G)']);
+        return {
+          topic: 'Peluang Paling Dasar (1 Koin)',
+          text: `Sekeping uang logam (memiliki 2 sisi: Angka dan Gambar) dilempar satu kali. Berapakah peluang munculnya sisi <strong>${side}</strong>?`,
+          options: buildFractionOptions(1, 2, [[1, 4], [1, 3], [2, 3], [1, 6]]),
+          correctDisplay: fracHTML(1, 2),
+          svg: svgProportionBar(1, 2, `${side} = 1`, `Sisi lain = 1`),
+          hint: `1 koin punya 2 sisi (n(S) = 2), dan sisi ${side} hanya ada 1 (n(A) = 1). Gunakan P(A) = n(A)/n(S)!`,
+          steps: [
+            `<strong>Ruang Sampel n(S):</strong> S = {Angka, Gambar} → <strong>n(S) = 2</strong>.`,
+            `<strong>Titik Sampel n(A):</strong> Sisi ${side} ada <strong>1</strong>.`,
+            `<strong>Rumus Peluang:</strong> P(A) = ${rawFracHTML('n(A)', 'n(S)')} = <strong>${fracHTML(1, 2)}</strong>.`
+          ],
+          tip: `Koin adil selalu 50:50 alias ${fracHTML(1, 2)} untuk Angka dan ${fracHTML(1, 2)} untuk Gambar!`
+        };
+      } else if (mode === 'die') {
+        const face = randInt(1, 6);
+        return {
+          topic: 'Peluang Paling Dasar (1 Angka Dadu)',
+          text: `Sebuah dadu bersisi 6 dilempar satu kali. Berapakah peluang munculnya tepat <strong>mata dadu ${face}</strong>?`,
+          options: buildFractionOptions(1, 6, [[face, 6], [1, 3], [1, 2], [5, 6]]),
+          correctDisplay: fracHTML(1, 6),
+          svg: svgSingleDie([face]),
+          hint: `Angka ${face} hanya muncul pada 1 sisi dari 6 sisi dadu! Jadi n(A) = 1 dan n(S) = 6.`,
+          steps: [
+            `<strong>Ruang Sampel n(S):</strong> 1 dadu punya 6 sisi → <strong>n(S) = 6</strong>.`,
+            `<strong>Titik Sampel n(A):</strong> Hanya ada <strong>1</strong> sisi yang bertuliskan angka ${face} → n(A) = 1.`,
+            `<strong>Rumus Peluang:</strong> P(angka ${face}) = <strong>${fracHTML(1, 6)}</strong>.`
+          ],
+          tip: `Jebakan pemula! Peluang muncul mata dadu ${face} adalah 1/6 (BANYAKNYA sisi bernomor ${face} = 1), BUKAN ${face}/6!`
+        };
+      } else {
+        const N = pick([5, 7, 8, 9, 10]);
+        const target = randInt(1, N);
+        return {
+          topic: 'Peluang Paling Dasar (1 Kartu)',
+          text: `Ada <strong>${N} kartu</strong> bernomor 1 sampai ${N}. Diambil 1 kartu secara acak. Peluang terambil tepat kartu bernomor <strong>${target}</strong> adalah...`,
+          options: buildFractionOptions(1, N, [[2, N], [1, N - 1], [target < N ? target : N - 1, N], [1, 2]]),
+          correctDisplay: fracHTML(1, N),
+          svg: svgNumberedCards(N, x => x === target),
+          hint: `Kartu bernomor ${target} hanya ada 1 lembar dari total ${N} kartu!`,
+          steps: [
+            `<strong>Ruang Sampel n(S):</strong> Total kartu = <strong>${N}</strong>.`,
+            `<strong>Titik Sampel n(A):</strong> Kartu nomor ${target} hanya ada <strong>1</strong>.`,
+            `<strong>Rumus Peluang:</strong> P(nomor ${target}) = <strong>${fracHTML(1, N)}</strong>.`
+          ],
+          tip: `Ingat: pembilang n(A) adalah BANYAKNYA kartu yang cocok (1 kartu), bukan angka yang tertulis di kartu (${target})!`
+        };
+      }
+    }
+
+    function genP1TwoColorBagEasy() {
+      const cols = fisherYatesShuffle(['Merah', 'Biru', 'Hijau', 'Kuning']).slice(0, 2);
+      // Pick clean small total (5, 7, 9, 10) where a and total are coprime so beginner doesn't even need GCD reduction yet!
+      const pair = pick([[2, 3], [3, 4], [2, 5], [4, 5], [3, 7], [2, 7]]);
+      const a = pair[0], b = pair[1], total = a + b;
+      const askFirst = Math.random() < 0.5;
+      const targetCol = askFirst ? cols[0] : cols[1];
+      const nA = askFirst ? a : b;
+      const simp = simplifyFraction(nA, total);
+
+      return {
+        topic: 'Kantong 2 Warna (Dasar)',
+        text: `Sebuah kantong berisi <strong>${a} kelereng ${cols[0]}</strong> dan <strong>${b} kelereng ${cols[1]}</strong>. Jika diambil 1 kelereng secara acak, peluang terambil kelereng <strong>${targetCol}</strong> adalah...`,
+        options: buildFractionOptions(nA, total, [[total - nA, total], [nA, Math.max(2, total - nA)], [1, total], [1, 2]]),
+        correctDisplay: fracHTML(simp.num, simp.den),
+        svg: svgMarbleBag([
+          { colorName: cols[0], count: a, highlight: askFirst },
+          { colorName: cols[1], count: b, highlight: !askFirst }
+        ]),
+        hint: `Langkah 1: Hitung total kelereng (${a} + ${b} = ${total}). Langkah 2: Bagi banyak ${targetCol} (${nA}) dengan total (${total})!`,
+        steps: [
+          `<strong>Total Kelereng n(S):</strong> ${a} + ${b} = <strong>${total}</strong>.`,
+          `<strong>Banyak ${targetCol} n(A):</strong> <strong>${nA}</strong>.`,
+          `<strong>Substitusi Rumus:</strong> P(${targetCol}) = ${rawFracHTML('n(A)', 'n(S)')} = <strong>${fracHTML(simp.num, simp.den)}</strong>.`
+        ],
+        tip: `Rumus emas Peluang: Bagian yang ditanya ÷ Total semuanya!`
+      };
+    }
+
+    function genP1CompareChance() {
+      const cols = fisherYatesShuffle(['Merah', 'Biru', 'Hijau', 'Kuning']).slice(0, 3);
+      const counts = fisherYatesShuffle([1, 3, 6]); // Distinct counts: 1 (smallest), 3 (mid), 6 (largest)
+      const askLargest = Math.random() < 0.5;
+      const targetVal = askLargest ? 6 : 1;
+      const ansIdx = counts.indexOf(targetVal);
+      const ansColor = cols[ansIdx];
+
+      const groups = cols.map((col, i) => ({ colorName: col, count: counts[i], highlight: i === ansIdx }));
+      const opts = fisherYatesShuffle([
+        { key: cols[0], html: `<span>Warna ${cols[0]}</span>`, isCorrect: ansIdx === 0 },
+        { key: cols[1], html: `<span>Warna ${cols[1]}</span>`, isCorrect: ansIdx === 1 },
+        { key: cols[2], html: `<span>Warna ${cols[2]}</span>`, isCorrect: ansIdx === 2 },
+        { key: 'sama', html: `<span>Semuanya sama besar</span>`, isCorrect: false }
+      ]);
+
+      return {
+        topic: 'Intuisi Peluang (Membandingkan)',
+        text: `Di dalam kantong ada <strong>${counts[0]} bola ${cols[0]}</strong>, <strong>${counts[1]} bola ${cols[1]}</strong>, dan <strong>${counts[2]} bola ${cols[2]}</strong>. Jika diambil 1 bola secara acak, warna apakah yang memiliki peluang <strong>${askLargest ? 'PALING BESAR' : 'PALING KECIL'}</strong> untuk terambil?`,
+        options: opts,
+        correctDisplay: `<span>Warna ${ansColor}</span>`,
+        svg: svgMarbleBag(groups, [], `${cols[0]}=${counts[0]}, ${cols[1]}=${counts[1]}, ${cols[2]}=${counts[2]}`),
+        hint: `Semakin ${askLargest ? 'BANYAK' : 'SEDIKIT'} jumlah bolanya di kantong, semakin ${askLargest ? 'BESAR' : 'KECIL'} peluangnya terambil!`,
+        steps: [
+          `<strong>Bandingkan Jumlah Bola:</strong> ${cols[0]} = ${counts[0]}, ${cols[1]} = ${counts[1]}, ${cols[2]} = ${counts[2]} (Total = 10).`,
+          `<strong>Bandingkan Peluangnya:</strong> ${cols[0]} = ${counts[0]}/10, ${cols[1]} = ${counts[1]}/10, ${cols[2]} = ${counts[2]}/10.`,
+          `<strong>Kesimpulan:</strong> Karena bola <strong>${ansColor}</strong> berjumlah ${targetVal} (${askLargest ? 'paling banyak' : 'paling sedikit'}), maka peluangnya <strong>${askLargest ? 'paling besar' : 'paling kecil'}</strong>.`
+        ],
+        quickTrick: [
+          `<strong>Cukup lihat jumlahnya!</strong> Karena semua warna diambil dari kantong yang sama (penyebut sama-sama 10), warna dengan jumlah ${askLargest ? 'terbanyak' : 'tersedikit'} otomatis punya peluang ${askLargest ? 'terbesar' : 'terkecil'}!`
+        ],
+        tip: `Makin banyak titik sampelnya, makin besar peluang kejadiannya terjadi!`
+      };
+    }
+
+    // ---------- POS 2: ZONA CHILL & VIBING (DASAR INTI & PENYEDERHANAAN PECAHAN) ----------
     function genL1SingleDie() {
       const conds = [
         { label: 'mata dadu genap', test: x => x % 2 === 0 },
@@ -3243,36 +3694,128 @@
       };
     }
 
+    function svgMiniSpinnerGroup(cx, cy, r, numSectors, uid) {
+      const cols = ['#EF4444', '#3B82F6', '#FACC15', '#10B981', '#8B5CF6', '#FB923C'];
+      let out = `<circle cx="${cx}" cy="${cy + 5}" r="${r}" fill="#18181B"/>`;
+      const step = (2 * Math.PI) / numSectors;
+      let a = -Math.PI / 2;
+      for (let i = 0; i < numSectors; i++) {
+        const x1 = cx + r * Math.cos(a), y1 = cy + r * Math.sin(a);
+        const x2 = cx + r * Math.cos(a + step), y2 = cy + r * Math.sin(a + step);
+        const mid = a + step / 2;
+        const tx = cx + r * 0.62 * Math.cos(mid), ty = cy + r * 0.62 * Math.sin(mid) + 3.5;
+        out += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${cols[i % cols.length]}" stroke="#18181B" stroke-width="1.8"/>`;
+        out += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#18181B">${i + 1}</text>`;
+        a += step;
+      }
+      out += `<circle cx="${cx}" cy="${cy}" r="7" fill="#18181B" stroke="#FFE600" stroke-width="2"/>`;
+      // Downward-pointing indicator triangle
+      out += `<polygon points="${cx},${cy - r + 8} ${cx - 7},${cy - r - 6} ${cx + 7},${cy - r - 6}" fill="url(#gCoinA_${uid})" stroke="#18181B" stroke-width="1.8" stroke-linejoin="round"/>`;
+      return out;
+    }
+
+    function svgMiniCoinGroup(cx, cy, r, uid) {
+      return `<g>
+        <circle cx="${cx}" cy="${cy + 4}" r="${r}" fill="#854D0E" stroke="#18181B" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gCoinA_${uid})" stroke="#18181B" stroke-width="2.2"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#18181B">A/G</text>
+      </g>`;
+    }
+
     function genL1SampleSpaceCount() {
+      const uid = ++svgUidCounter;
+      const wheelSectors = pick([5, 6, 8]);
       const scenarios = [
-        { desc: 'melempar <strong>3 koin</strong> bersamaan', formula: '2 × 2 × 2', ans: 8, dist: [6, 9, 4, 12], a: 2, b: 4 },
-        { desc: 'melempar <strong>1 koin dan 1 dadu</strong> bersamaan', formula: '2 × 6', ans: 12, dist: [8, 10, 18, 36], a: 2, b: 6 },
-        { desc: 'melempar <strong>2 koin dan 1 dadu</strong> bersamaan', formula: '2 × 2 × 6', ans: 24, dist: [10, 12, 18, 36], a: 4, b: 6 },
-        { desc: 'melempar <strong>2 dadu</strong> bersamaan', formula: '6 × 6', ans: 36, dist: [12, 18, 24, 30], a: 6, b: 6 },
-        { desc: 'memutar roda <strong>5 juring</strong> dan melempar <strong>1 koin</strong>', formula: '5 × 2', ans: 10, dist: [7, 12, 15, 25], a: 5, b: 2 }
+        {
+          desc: 'melempar <strong>3 koin</strong> bersamaan',
+          formula: '2 × 2 × 2', ans: 8, dist: [6, 9, 4, 12],
+          basicFact: 'Setiap 1 koin punya <strong>2 sisi</strong> yaitu Angka (A) dan Gambar (G).',
+          tip: 'Hati-hati! Jangan dijumlahkan (2 + 2 + 2 = 6), karena 3 koin dilempar bersamaan harus DIKALIKAN (2 × 2 × 2 = 8)!',
+          svg: `<svg width="420" height="122" viewBox="0 0 420 122" class="max-w-full h-auto">${svg3DDefs(uid)}
+            ${svgMiniCoinGroup(52, 46, 22, uid)}<text x="52" y="88" text-anchor="middle" font-size="11" font-weight="800">Koin 1 (2)</text>
+            <text x="90" y="52" text-anchor="middle" font-size="18" font-weight="900">×</text>
+            ${svgMiniCoinGroup(128, 46, 22, uid)}<text x="128" y="88" text-anchor="middle" font-size="11" font-weight="800">Koin 2 (2)</text>
+            <text x="166" y="52" text-anchor="middle" font-size="18" font-weight="900">×</text>
+            ${svgMiniCoinGroup(204, 46, 22, uid)}<text x="204" y="88" text-anchor="middle" font-size="11" font-weight="800">Koin 3 (2)</text>
+            <text x="246" y="52" text-anchor="middle" font-size="20" font-weight="900">=</text>
+            <rect x="270" y="25" width="132" height="46" rx="12" fill="url(#gTileGreen_${uid})" stroke="#14532D" stroke-width="2.6"/>
+            <text x="336" y="54" text-anchor="middle" font-size="17" font-weight="900" fill="#14532D">n(S) = 8</text>
+          </svg>`
+        },
+        {
+          desc: 'melempar <strong>1 koin dan 1 dadu</strong> bersamaan',
+          formula: '2 × 6', ans: 12, dist: [8, 10, 18, 36],
+          basicFact: '1 koin punya <strong>2 sisi (A, G)</strong> dan 1 dadu punya <strong>6 mata dadu (1–6)</strong>.',
+          tip: 'Jangan dijumlahkan (2 + 6 = 8)! Karena koin dan dadu dilempar serentak, kalikan hasilnya: 2 × 6 = 12!',
+          svg: `<svg width="400" height="122" viewBox="0 0 400 122" class="max-w-full h-auto">${svg3DDefs(uid)}
+            ${svgMiniCoinGroup(62, 50, 24, uid)}<text x="62" y="96" text-anchor="middle" font-size="11" font-weight="800">1 Koin (2)</text>
+            <text x="114" y="56" text-anchor="middle" font-size="20" font-weight="900">×</text>
+            ${svgRealisticIsometricDieGroup(5, 168, 50, 28, false, uid)}<text x="168" y="96" text-anchor="middle" font-size="11" font-weight="800">1 Dadu (6)</text>
+            <text x="222" y="56" text-anchor="middle" font-size="20" font-weight="900">=</text>
+            <rect x="248" y="28" width="134" height="46" rx="12" fill="url(#gTileGreen_${uid})" stroke="#14532D" stroke-width="2.6"/>
+            <text x="315" y="57" text-anchor="middle" font-size="17" font-weight="900" fill="#14532D">n(S) = 12</text>
+          </svg>`
+        },
+        {
+          desc: 'melempar <strong>2 koin dan 1 dadu</strong> bersamaan',
+          formula: '2 × 2 × 6', ans: 24, dist: [10, 12, 18, 36],
+          basicFact: '2 koin menghasilkan <strong>2 × 2 = 4</strong> kemungkinan, sedangkan 1 dadu punya <strong>6 sisi (1–6)</strong>.',
+          tip: 'Jangan dijumlahkan (2 + 2 + 6 = 10)! Untuk kejadian serentak selalu DIKALIKAN: 2 × 2 × 6 = 24!',
+          svg: `<svg width="430" height="122" viewBox="0 0 430 122" class="max-w-full h-auto">${svg3DDefs(uid)}
+            ${svgMiniCoinGroup(46, 50, 20, uid)}<text x="46" y="96" text-anchor="middle" font-size="10.5" font-weight="800">Koin 1 (2)</text>
+            <text x="80" y="54" text-anchor="middle" font-size="17" font-weight="900">×</text>
+            ${svgMiniCoinGroup(114, 50, 20, uid)}<text x="114" y="96" text-anchor="middle" font-size="10.5" font-weight="800">Koin 2 (2)</text>
+            <text x="148" y="54" text-anchor="middle" font-size="17" font-weight="900">×</text>
+            ${svgRealisticIsometricDieGroup(3, 194, 50, 26, false, uid)}<text x="194" y="96" text-anchor="middle" font-size="10.5" font-weight="800">1 Dadu (6)</text>
+            <text x="242" y="54" text-anchor="middle" font-size="20" font-weight="900">=</text>
+            <rect x="264" y="28" width="144" height="46" rx="12" fill="url(#gTileGreen_${uid})" stroke="#14532D" stroke-width="2.6"/>
+            <text x="336" y="57" text-anchor="middle" font-size="17" font-weight="900" fill="#14532D">n(S) = 24</text>
+          </svg>`
+        },
+        {
+          desc: 'melempar <strong>2 dadu</strong> bersamaan',
+          formula: '6 × 6', ans: 36, dist: [12, 18, 24, 30],
+          basicFact: 'Setiap dadu punya <strong>6 mata dadu (1, 2, 3, 4, 5, 6)</strong>.',
+          tip: 'Jebakan paling sering: siswa menjumlahkan (6 + 6 = 12), padahal melempar 2 dadu bersamaan harus DIKALIKAN (6 × 6 = 36)!',
+          svg: `<svg width="400" height="122" viewBox="0 0 400 122" class="max-w-full h-auto">${svg3DDefs(uid)}
+            ${svgRealisticIsometricDieGroup(4, 64, 50, 28, false, uid)}<text x="64" y="98" text-anchor="middle" font-size="11" font-weight="800">Dadu 1 (6)</text>
+            <text x="116" y="56" text-anchor="middle" font-size="20" font-weight="900">×</text>
+            ${svgRealisticIsometricDieGroup(6, 168, 50, 28, false, uid)}<text x="168" y="98" text-anchor="middle" font-size="11" font-weight="800">Dadu 2 (6)</text>
+            <text x="222" y="56" text-anchor="middle" font-size="20" font-weight="900">=</text>
+            <rect x="248" y="28" width="134" height="46" rx="12" fill="url(#gTileGreen_${uid})" stroke="#14532D" stroke-width="2.6"/>
+            <text x="315" y="57" text-anchor="middle" font-size="17" font-weight="900" fill="#14532D">n(S) = 36</text>
+          </svg>`
+        },
+        {
+          desc: `memutar roda <strong>${wheelSectors} juring</strong> dan melempar <strong>1 koin</strong>`,
+          formula: `${wheelSectors} × 2`, ans: wheelSectors * 2, dist: [wheelSectors + 2, wheelSectors * 2 + 2, wheelSectors * 3, wheelSectors * wheelSectors],
+          basicFact: `Roda <strong>${wheelSectors} juring</strong> punya <strong>${wheelSectors}</strong> kemungkinan (nomor 1–${wheelSectors}), sedangkan <strong>1 koin</strong> punya <strong>2 sisi</strong> (Angka &amp; Gambar).`,
+          tip: `Jebakan paling sering: siswa menjumlahkan (${wheelSectors} + 2 = ${wheelSectors + 2}), padahal memutar roda dan melempar koin bersamaan harus DIKALIKAN (${wheelSectors} × 2 = ${wheelSectors * 2})!`,
+          svg: `<svg width="420" height="130" viewBox="0 0 420 130" class="max-w-full h-auto">${svg3DDefs(uid)}
+            ${svgMiniSpinnerGroup(68, 56, 36, wheelSectors, uid)}<text x="68" y="114" text-anchor="middle" font-size="11" font-weight="800">Roda ${wheelSectors} Juring (${wheelSectors})</text>
+            <text x="128" y="62" text-anchor="middle" font-size="20" font-weight="900">×</text>
+            ${svgMiniCoinGroup(176, 56, 24, uid)}<text x="176" y="114" text-anchor="middle" font-size="11" font-weight="800">1 Koin (2)</text>
+            <text x="228" y="62" text-anchor="middle" font-size="20" font-weight="900">=</text>
+            <rect x="254" y="34" width="146" height="46" rx="12" fill="url(#gTileGreen_${uid})" stroke="#14532D" stroke-width="2.6"/>
+            <text x="327" y="63" text-anchor="middle" font-size="17" font-weight="900" fill="#14532D">n(S) = ${wheelSectors * 2}</text>
+          </svg>`
+        }
       ];
       const sc = pick(scenarios);
-      const svg = `<svg width="360" height="96" viewBox="0 0 360 96" class="max-w-full h-auto">
-        <rect x="20" y="20" width="130" height="44" rx="12" fill="#FFE600" stroke="#18181B" stroke-width="2.5"/>
-        <text x="85" y="47" text-anchor="middle" font-size="14" font-weight="800">${sc.formula}</text>
-        <text x="180" y="48" text-anchor="middle" font-size="22" font-weight="900">=</text>
-        <rect x="210" y="20" width="120" height="44" rx="12" fill="#86EFAC" stroke="#15803D" stroke-width="3"/>
-        <text x="270" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#14532D">n(S) = ${sc.ans}</text>
-      </svg>`;
 
       return {
         topic: 'Menentukan Ruang Sampel n(S)',
         text: `Banyaknya titik sampel atau ruang sampel <strong>n(S)</strong> pada percobaan ${sc.desc} adalah...`,
         options: buildNumberOptions(sc.ans, sc.dist),
         correctDisplay: `<span>${sc.ans}</span>`,
-        svg,
-        hint: `Aturan perkalian ruang sampel: KALIKAN banyak sisi/kemungkinan dari masing-masing alat, jangan dijumlahkan!`,
+        svg: sc.svg,
+        hint: `Aturan perkalian ruang sampel: KALIKAN banyak kemungkinan dari masing-masing alat, jangan dijumlahkan!`,
         steps: [
           `<strong>Diketahui:</strong> Percobaan ${sc.desc}.`,
-          `<strong>Ingat Dasar:</strong> 1 koin punya 2 sisi (A, G), 1 dadu punya 6 sisi (1–6).`,
+          `<strong>Hitung Kemungkinan Tiap Alat:</strong> ${sc.basicFact}`,
           `<strong>Aturan Perkalian:</strong> n(S) = ${sc.formula} = <strong>${sc.ans}</strong>.`
         ],
-        tip: `Jebakan paling sering: siswa menjumlahkan (misal 6 + 6 = 12) padahal untuk kejadian serentak harus DIKALIKAN (6 × 6 = 36)!`
+        tip: sc.tip
       };
     }
 
@@ -3405,8 +3948,8 @@
       };
     }
 
-    function genL2ExpectedFreq() {
-      const mode = pick(['die', 'twoDice', 'coins']);
+    function genL2ExpectedFreqSimple() {
+      const mode = pick(['die', 'coins']);
       let text, nA, nS, N, evDesc, svg;
       if (mode === 'die') {
         N = pick([60, 120, 180, 240, 300, 360]);
@@ -3419,17 +3962,6 @@
         nA = c.list.length; nS = 6; evDesc = c.label;
         text = `Sebuah dadu dilempar sebanyak <strong>${N} kali</strong>. Berapakah <strong>frekuensi harapan</strong> munculnya ${c.label}?`;
         svg = svgSingleDie(c.list);
-      } else if (mode === 'twoDice') {
-        N = pick([72, 108, 144, 180, 216, 360]);
-        const c = pick([
-          { label: 'mata dadu kembar (sama)', fn: (a,b) => a===b, cnt: 6 },
-          { label: 'jumlah mata dadu 7', fn: (a,b) => a+b===7, cnt: 6 },
-          { label: 'jumlah mata dadu 9', fn: (a,b) => a+b===9, cnt: 4 },
-          { label: 'jumlah mata dadu 10', fn: (a,b) => a+b===10, cnt: 3 }
-        ]);
-        nA = c.cnt; nS = 36; evDesc = c.label;
-        text = `Dua buah dadu dilempar bersamaan sebanyak <strong>${N} kali</strong>. Berapakah <strong>frekuensi harapan</strong> munculnya ${c.label}?`;
-        svg = svgTwoDiceGrid(c.fn);
       } else {
         N = pick([40, 80, 120, 160, 200, 240]);
         nA = 3; nS = 8; evDesc = 'tepat 2 Angka dan 1 Gambar';
@@ -3452,7 +3984,43 @@
           `<strong>Hitung Peluang P(A):</strong> P(A) = ${rawFracHTML(nA, nS)} = ${fracHTML(simp.num, simp.den)}.`,
           `<strong>Substitusi Rumus F<sub>h</sub>:</strong> F<sub>h</sub> = P(A) × N = ${fracHTML(simp.num, simp.den)} × ${N} = <strong>${fh} kali</strong>.`
         ],
+        quickTrick: [
+          `<strong>Kenapa F<sub>h</sub> = P(A) × N?</strong> Artinya dari setiap <strong>${simp.den} kali lemparan</strong>, diharapkan muncul <strong>${simp.num} kali</strong>.`,
+          `Karena ada ${N} lemparan (= ${N / simp.den} paket × ${simp.den}), maka munculnya = ${N / simp.den} × ${simp.num} = <strong>${fh} kali</strong>!`
+        ],
         tip: `Frekuensi harapan selalu berupa BANYAKNYA KALI kejadian (bisa lebih dari 1), bukan pecahan peluang!`
+      };
+    }
+
+    function genL2ExpectedFreqTwoDice() {
+      const N = pick([72, 108, 144, 180, 216, 360]);
+      const c = pick([
+        { label: 'mata dadu kembar (sama)', fn: (a,b) => a===b, cnt: 6 },
+        { label: 'jumlah mata dadu 7', fn: (a,b) => a+b===7, cnt: 6 },
+        { label: 'jumlah mata dadu 9', fn: (a,b) => a+b===9, cnt: 4 },
+        { label: 'jumlah mata dadu 10', fn: (a,b) => a+b===10, cnt: 3 }
+      ]);
+      const nA = c.cnt, nS = 36;
+      const fh = (nA * N) / nS;
+      const simp = simplifyFraction(nA, nS);
+
+      return {
+        topic: 'Frekuensi Harapan (2 Dadu)',
+        text: `Dua buah dadu dilempar bersamaan sebanyak <strong>${N} kali</strong>. Berapakah <strong>frekuensi harapan</strong> munculnya ${c.label}?`,
+        options: buildNumberOptions(fh, [N - fh, Math.round(fh / 2), Math.round(fh * 1.5), fh + Math.round(N / nS)], ' kali'),
+        correctDisplay: `<span>${fh} kali</span>`,
+        svg: svgTwoDiceGrid(c.fn),
+        hint: `Cari peluang P(A) pada 2 dadu (per 36), lalu kalikan dengan N = ${N}!`,
+        steps: [
+          `<strong>Ruang Sampel 2 Dadu:</strong> n(S) = 36, banyak pasang ${c.label} → n(A) = ${nA}.`,
+          `<strong>Peluang P(A):</strong> ${rawFracHTML(nA, 36)} = ${fracHTML(simp.num, simp.den)}.`,
+          `<strong>Frekuensi Harapan:</strong> F<sub>h</sub> = ${fracHTML(simp.num, simp.den)} × ${N} = <strong>${fh} kali</strong>.`
+        ],
+        quickTrick: [
+          `<strong>Trik Coret Cepat:</strong> Bagi dulu ${N} dengan 36 → hasilnya <strong>${N / 36}</strong>.`,
+          `Langsung kalikan dengan banyak pasangan valid (${nA}): <strong>${N / 36} × ${nA} = ${fh} kali</strong>! Tidak perlu repot menyederhanakan pecahan dulu!`
+        ],
+        tip: `Jika N kelipatan 36 (seperti ${N}), bagi N ÷ 36 dulu lalu kali n(A) jauh lebih cepat dan anti salah hitung!`
       };
     }
 
@@ -3824,6 +4392,12 @@
           `<strong>Kali Silang:</strong> ${simp.den}x = ${simp.num}(${a + b} + x) → ${simp.den}x = ${simp.num * (a + b)} + ${simp.num}x.`,
           `<strong>Selesaikan:</strong> ${simp.den - simp.num}x = ${simp.num * (a + b)} → x = <strong>${x}</strong>.`
         ],
+        quickTrick: [
+          `<strong>Langkah 1 — Cari peluang warna yang SUDAH diketahui (bukan Hijau):</strong> Merah + Biru = <strong>${a + b} kelereng</strong>. Karena P(Hijau) = ${fracHTML(simp.num, simp.den)}, maka sisanya P(Bukan Hijau) = 1 − ${fracHTML(simp.num, simp.den)} = <strong>${fracHTML(simp.den - simp.num, simp.den)}</strong>.`,
+          `<strong>Langkah 2 — Pahami perbandingan bagian (Kenapa bisa langsung ketemu?):</strong> Pecahan ${fracHTML(simp.num, simp.den)} artinya dari <strong>${simp.den} bagian total</strong>, Hijau = <strong>${simp.num} bagian</strong> dan Bukan Hijau = <strong>${simp.den - simp.num} bagian</strong>.`,
+          `<strong>Langkah 3 — Cari nilai 1 bagian:</strong> Karena ${simp.den - simp.num} bagian = ${a + b} kelereng, maka <strong>1 bagian = ${a + b} ÷ ${simp.den - simp.num} = ${(a + b) / (simp.den - simp.num)}</strong> kelereng.`,
+          `<strong>Langkah 4 — Hitung x (${simp.num} bagian):</strong> x = ${simp.num} × ${(a + b) / (simp.den - simp.num)} = <strong>${x} kelereng</strong>! (Tanpa perlu kali silang aljabar!)`
+        ],
         tip: `Jangan lupa memasukkan variabel x ke dalam penyebut (total seluruh kelereng), bukan cuma ${a + b}!`
       };
     }
@@ -3835,6 +4409,8 @@
       const newNum = a + x;
       const newDen = a + b + x;
       const simp = simplifyFraction(newNum, newDen);
+      const compNum = simp.den - simp.num;
+      const onePart = b / compNum;
 
       return {
         topic: 'Teka-Teki Tambah Bola',
@@ -3852,9 +4428,15 @@
           `<strong>Kondisi Baru:</strong> Bola Merah = ${a} + x, Total bola = ${a} + ${b} + x = ${a + b} + x.`,
           `<strong>Persamaan Peluang:</strong> ${rawFracHTML(`${a} + x`, `${a + b} + x`)} = ${rawFracHTML(simp.num, simp.den)}.`,
           `<strong>Kali Silang:</strong> ${simp.den}(${a} + x) = ${simp.num}(${a + b} + x) → ${simp.den * a} + ${simp.den}x = ${simp.num * (a + b)} + ${simp.num}x.`,
-          `<strong>Selesaikan:</strong> ${simp.den - simp.num}x = ${simp.num * (a + b) - simp.den * a} → x = <strong>${x} bola</strong>.`
+          `<strong>Selesaikan:</strong> ${compNum}x = ${simp.num * (a + b) - simp.den * a} → x = <strong>${x} bola</strong>.`
         ],
-        tip: `Trik super cepat: Bola Putih (${b}) TIDAK berubah! Karena P(Putih) = ${simp.den - simp.num}/${simp.den}, total baru langsung ketemu = ${b} × ${simp.den}/${simp.den - simp.num} = ${newDen}, jadi x = ${newDen} − ${a + b} = ${x}!`
+        quickTrick: [
+          `<strong>Langkah 1 — Cari warna yang TIDAK BERUBAH:</strong> Yang ditambahkan cuma bola Merah, jadi banyak <strong>bola Putih tetap ${b} bola</strong>! Inilah jangkar kita.`,
+          `<strong>Langkah 2 — Cari peluang bola Putih (Komplemen):</strong> Karena total peluang selalu 1 (${rawFracHTML(simp.den, simp.den)}) dan P(Merah) sekarang = ${fracHTML(simp.num, simp.den)}, maka P(Putih) = 1 − ${fracHTML(simp.num, simp.den)} = <strong>${fracHTML(compNum, simp.den)}</strong>.`,
+          `<strong>Langkah 3 — Kenapa Total Baru = ${b} × ${rawFracHTML(simp.den, compNum)}? (Alasan Logisnya!):</strong> Ingat rumus peluang: ${rawFracHTML('Banyak Putih', 'Total Baru')} = ${rawFracHTML(compNum, simp.den)}. Artinya <strong>${compNum} bagian</strong> dari seluruh bola = <strong>${b} bola</strong>! Maka <strong>1 bagian</strong> = ${b} ÷ ${compNum}${Number.isInteger(onePart) ? ` = <strong>${onePart} bola</strong>` : ''}, sehingga <strong>${simp.den} bagian (Total Baru)</strong> = ${b} ÷ ${compNum} × ${simp.den} = ${b} × ${rawFracHTML(simp.den, compNum)} = <strong>${newDen} bola</strong>! <em>(Secara aljabar: karena ${fracHTML(compNum, simp.den)} × Total = ${b}, membagi dengan pecahan sama dengan mengalikan dengan kebalikannya!)</em>`,
+          `<strong>Langkah 4 — Cari bola Merah yang ditambahkan (x):</strong> Awalnya ada ${a} + ${b} = <strong>${a + b} bola</strong>, sekarang jadi <strong>${newDen} bola</strong>. Maka tambahan bola Merah = ${newDen} − ${a + b} = <strong>${x} bola</strong>!`
+        ],
+        tip: `Kunci jagoan soal perubahan isi kantong: selalu fokus ke benda yang JUMLAHNYA TETAP (bola Putih = ${b}), lalu cari Total Baru dari peluang komplemennya!`
       };
     }
 
@@ -3889,6 +4471,10 @@
           `<strong>Peluang Keduanya Meleset:</strong> ${fracHTML(q1n, p1d)} × ${fracHTML(q2n, p2d)} = ${rawFracHTML(failNum, failDen)}.`,
           `<strong>Peluang Minimal Satu Tepat:</strong> 1 − ${rawFracHTML(failNum, failDen)} = ${rawFracHTML(ansNum, failDen)} = <strong>${fracHTML(simp.num, simp.den)}</strong>.`
         ],
+        quickTrick: [
+          `<strong>Kenapa tidak langsung hitung satu-satu?</strong> "Minimal satu tepat" terdiri dari 3 kasus ribet: (Andi tepat & Bima meleset) + (Andi meleset & Bima tepat) + (keduanya tepat).`,
+          `<strong>Lawan dari "Minimal 1 tepat" cuma 1 kasus!</strong> Yaitu <strong>"Keduanya meleset"</strong>! Cukup hitung 1 kasus itu (${fracHTML(q1n, p1d)} × ${fracHTML(q2n, p2d)} = ${rawFracHTML(failNum, failDen)}), lalu kurangkan dari 1 → <strong>${fracHTML(simp.num, simp.den)}</strong>!`
+        ],
         tip: `Setiap melihat kata "MINIMAL SATU", langsung aktifkan jurus Komplemen: 1 − P(semuanya gagal)! Dijamin sat-set!`
       };
     }
@@ -3917,6 +4503,11 @@
           `<strong>Langkah 1 (Cari Peluang):</strong> F<sub>h</sub> = P(Merah) × N → P(Merah) = ${rawFracHTML(fh, N)} = ${fracHTML(a, total)}.`,
           `<strong>Langkah 2 (Hubungkan ke Kantong):</strong> P(Merah) = ${rawFracHTML(a, `${a} + x`)} = ${rawFracHTML(a, total)}.`,
           `<strong>Langkah 3 (Cari x):</strong> Karena pembilang sama-sama ${a}, maka ${a} + x = ${total} → x = ${total} − ${a} = <strong>${x}</strong>.`
+        ],
+        quickTrick: [
+          `<strong>Langkah 1 — Cari pengali percobaan:</strong> Kartu Merah ada <strong>${a}</strong>, diharapkan muncul <strong>${fh} kali</strong>. Berarti skalanya adalah ${fh} ÷ ${a} = <strong>${mult}× lipat</strong>!`,
+          `<strong>Langkah 2 — Kenapa bisa begitu?</strong> Karena semua kartu punya peluang sebanding: jika ${a} kartu Merah muncul ${fh} kali (${mult}× lipat), maka total seluruh kartu juga dikali ${mult} untuk jadi ${N}!`,
+          `<strong>Langkah 3 — Langsung ketemu Total &amp; x:</strong> Total kartu = ${N} ÷ ${mult} = <strong>${total} kartu</strong> → maka kartu Biru (x) = ${total} − ${a} = <strong>${x}</strong>!`
         ],
         tip: `Soal multi-langkah terlihat panjang, tapi jika dipecah jadi 2 tahap (cari P dulu, baru cari x), jadi super gampang!`
       };
@@ -4024,43 +4615,63 @@
 
     const LEVEL_META = {
       1: {
-        name: 'Pos 1 — Zona Chill & Vibing',
-        short: 'Zona Chill & Vibing',
-        desc: 'Baru mulai? Santuy aja! Main dadu, koin, roda putar, dan ambil kelereng biar makin klik sama Peluang.',
+        name: 'Pos 1 — Start Santuy: Kenalan Dulu',
+        short: 'Start Santuy',
+        desc: 'Mulai dari nol banget! Kenalan sama kejadian mustahil (0) vs pasti (1), ruang sampel n(S), titik sampel n(A), dan peluang paling sederhana.',
         color: 'bg-[#A3FF12]',
         cardBg: 'bg-[#F5FFE6]',
-        icon: '🎧',
-        badge: { id: 'badge_l1', icon: '🪙', title: 'Pawang Koin' },
-        generators: [genL1SingleDie, genL1SingleMarble, genL1Empirical, genL1NumberedCards, genL1SampleSpaceCount, genL1Spinner]
+        icon: '🌱',
+        badge: { id: 'badge_l1', icon: '🌱', title: 'Rookie Peluang' },
+        generators: [genP1CertainImpossible, genP1BasicSampleSpace, genP1CountEventPoints, genP1SimpleSingleOutcome, genP1TwoColorBagEasy, genP1CompareChance]
       },
       2: {
-        name: 'Pos 2 — Mode Slay & Glow Up',
+        name: 'Pos 2 — Zona Chill & Vibing',
+        short: 'Zona Chill & Vibing',
+        desc: 'Lanjut santai! Latihan menyederhanakan pecahan peluang 1 dadu, kantong 3 warna, kartu bernomor, roda putar, dan peluang empirik.',
+        color: 'bg-[#4ADE80]',
+        cardBg: 'bg-[#ECFDF5]',
+        icon: '🎧',
+        badge: { id: 'badge_l2', icon: '🪙', title: 'Pawang Koin' },
+        generators: [genL1SingleDie, genL1SingleMarble, genL1Empirical, genL1NumberedCards, genL1SampleSpaceCount, genL1Spinner]
+      },
+      3: {
+        name: 'Pos 3 — Mode Slay & Glow Up',
         short: 'Mode Slay & Glow Up',
-        desc: 'Waktunya naik aura! Seru-seruan tebak 2 dadu, beberapa koin, kejadian kebalikan, dan tebak seberapa sering muncul.',
+        desc: 'Waktunya naik aura! Eksplor diagram pohon 2–3 koin, 1 koin & 1 dadu, peluang komplemen (bukan A), dan Frekuensi Harapan.',
         color: 'bg-[#00E5FF]',
         cardBg: 'bg-[#E6FCFF]',
         icon: '✨',
-        badge: { id: 'badge_l2', icon: '🎲', title: 'Raja Dadu' },
-        generators: [genL2TwoDiceSum, genL2CoinsTree, genL2ExpectedFreq, genL2Complement, genL2OneCoinOneDie, genL2TwoDiceBothCond]
-      },
-      3: {
-        name: 'Pos 3 — Arena Gacor No Debat',
-        short: 'Arena Gacor No Debat',
-        desc: 'Makin asyik nih! Eksplor kombinasi kartu remi 52, dua kantong misteri, dan ambil beberapa bola barengan.',
-        color: 'bg-[#FFE600]',
-        cardBg: 'bg-[#FFFBE0]',
-        icon: '🔥',
-        badge: { id: 'badge_l3', icon: '🃏', title: 'Master Peluang' },
-        generators: [genL3PlayingCards, genL3TwoMarblesSame, genL3TwoMarblesDiff, genL3ThreeMarbles, genL3IndependentTwoBags, genL3TwoDiceUnion]
+        badge: { id: 'badge_l3', icon: '✨', title: 'Slayer Koin' },
+        generators: [genL2CoinsTree, genL2OneCoinOneDie, genL2Complement, genL2ExpectedFreqSimple]
       },
       4: {
-        name: 'Pos 4 — Puncak Aura +9999',
+        name: 'Pos 4 — Level Up: Duo Dadu & Pola',
+        short: 'Duo Dadu & Pola',
+        desc: 'Seru-seruan main papan 6×6 dua dadu! Tebak jumlah, selisih, syarat ganda, dan frekuensi harapan dari dua dadu.',
+        color: 'bg-[#FFE600]',
+        cardBg: 'bg-[#FFFBE0]',
+        icon: '⚡',
+        badge: { id: 'badge_l4', icon: '🎲', title: 'Raja Dadu' },
+        generators: [genL2TwoDiceSum, genL2TwoDiceBothCond, genL2ExpectedFreqTwoDice, genL3TwoDiceUnion]
+      },
+      5: {
+        name: 'Pos 5 — Arena Gacor No Debat',
+        short: 'Arena Gacor No Debat',
+        desc: 'Makin seru! Eksplor kartu remi 52, dua kantong misteri saling bebas, dan ambil 2–3 bola barengan tanpa pengembalian.',
+        color: 'bg-[#FF8A00] text-white',
+        cardBg: 'bg-[#FFF7ED]',
+        icon: '🔥',
+        badge: { id: 'badge_l5', icon: '🃏', title: 'Master Peluang' },
+        generators: [genL3PlayingCards, genL3TwoMarblesSame, genL3TwoMarblesDiff, genL3ThreeMarbles, genL3IndependentTwoBags]
+      },
+      6: {
+        name: 'Pos 6 — Puncak Aura +9999',
         short: 'Puncak Aura +9999',
-        desc: 'Zona paling epik buat pamer insting detektif! Pecahin teka-teki bola misterius x, transfer kantong, dan strategi jitu.',
+        desc: 'Zona paling epik buat pamer insting detektif! Pecahin teka-teki bola misterius x, transfer 2 kantong, dan trik super cepat!',
         color: 'bg-[#FF4D8D] text-white',
         cardBg: 'bg-[#FFF0F6]',
         icon: '👑',
-        badge: { id: 'badge_l4', icon: '🏆', title: 'Dewa Aura +9999' },
+        badge: { id: 'badge_l6', icon: '🏆', title: 'Dewa Aura +9999' },
         generators: [genL4AlgebraFindX, genL4AlgebraAddBalls, genL4AtLeastOne, genL4ReverseExpectedFreq, genL4TwoStageTransfer, genL4QuantitativeTwoDice]
       }
     };
@@ -4097,8 +4708,12 @@
 
     function generateLevelQuestions(level) {
       const gens = LEVEL_META[level].generators;
-      const order = fisherYatesShuffle([...Array(gens.length).keys()])
-        .concat(fisherYatesShuffle([...Array(gens.length).keys()]).slice(0, 10 - gens.length));
+      // Fill 10 slots cleanly even when a Pos has 4, 5, or 6 generator templates!
+      let order = [];
+      while (order.length < 10) {
+        order = order.concat(fisherYatesShuffle([...Array(gens.length).keys()]));
+      }
+      order = order.slice(0, 10);
       // Avoid immediate consecutive duplicate
       for (let i = 1; i < order.length; i++) {
         if (order[i] === order[i - 1]) {
@@ -4106,7 +4721,7 @@
           [order[i], order[swap]] = [order[swap], order[i]];
         }
       }
-      return order.slice(0, 10).map(gIdx => {
+      return order.map(gIdx => {
         const q = gens[gIdx]();
         q.genIdx = gIdx;
         q.difficulty = level;
@@ -4125,6 +4740,8 @@
     }
 
     function createFreshState(playerName = '', passwordHash = '') {
+      const lp = {};
+      ALL_LEVELS.forEach(l => { lp[l] = { stars: 0, bestScore: 0, completed: false }; });
       return {
         playerName,
         passwordHash,
@@ -4134,12 +4751,7 @@
         coins: 0,
         boosters: { fifty: 2, hint: 2, life: 2, reroll: 2 },
         unlockedLevel: 1,
-        levelProgress: {
-          1: { stars: 0, bestScore: 0, completed: false },
-          2: { stars: 0, bestScore: 0, completed: false },
-          3: { stars: 0, bestScore: 0, completed: false },
-          4: { stars: 0, bestScore: 0, completed: false }
-        },
+        levelProgress: lp,
         badges: []
       };
     }
@@ -4167,12 +4779,10 @@
       const base = createFreshState(rawObj?.playerName || '');
       const merged = Object.assign(base, rawObj || {});
       merged.boosters = Object.assign(createFreshState().boosters, rawObj?.boosters || {});
-      merged.levelProgress = {
-        1: Object.assign({ stars: 0, bestScore: 0, completed: false }, rawObj?.levelProgress?.[1] || {}),
-        2: Object.assign({ stars: 0, bestScore: 0, completed: false }, rawObj?.levelProgress?.[2] || {}),
-        3: Object.assign({ stars: 0, bestScore: 0, completed: false }, rawObj?.levelProgress?.[3] || {}),
-        4: Object.assign({ stars: 0, bestScore: 0, completed: false }, rawObj?.levelProgress?.[4] || {})
-      };
+      merged.levelProgress = {};
+      ALL_LEVELS.forEach(l => {
+        merged.levelProgress[l] = Object.assign({ stars: 0, bestScore: 0, completed: false }, rawObj?.levelProgress?.[l] || {});
+      });
       merged.badges = Array.isArray(rawObj?.badges) ? rawObj.badges : [];
       return merged;
     }
@@ -4273,7 +4883,7 @@
         if (!state.passwordHash) state.passwordHash = inputHash; // Upgrade legacy passwordless profile
         profileStore.activeKey = key;
         saveState();
-        const totalStars = [1,2,3,4].reduce((s, l) => s + (state.levelProgress[l]?.stars || 0), 0);
+        const totalStars = ALL_LEVELS.reduce((s, l) => s + (state.levelProgress[l]?.stars || 0), 0);
         showReactionToast(`🔓 Welcome back, ${state.playerName}! Progres Pos ${state.unlockedLevel} (${totalStars}⭐) kembali utuh!`, 'bg-[#A3FF12]');
         if (typeof Mascot !== 'undefined') Mascot.say('happy', `Yey! ${state.playerName} berhasil masuk! Progres Pos ${state.unlockedLevel} kamu masih aman tersimpan! 🚀`);
       } else {
@@ -4345,7 +4955,7 @@
       list.innerHTML = entries.map(p => {
         const key = normalizePlayerKey(p.playerName);
         const isCurrent = key === activeKey;
-        const stars = [1,2,3,4].reduce((s, l) => s + (p.levelProgress?.[l]?.stars || 0), 0);
+        const stars = ALL_LEVELS.reduce((s, l) => s + (p.levelProgress?.[l]?.stars || 0), 0);
         const safeName = p.playerName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
         if (compact) {
           return `<div class="inline-flex items-center gap-1 bg-[#FFFDF5] border-2 border-zinc-900 shadow-[2.5px_2.5px_0_#18181b] rounded-xl px-2 py-1 text-xs font-extrabold">
@@ -4414,7 +5024,7 @@
       AudioEngine.click();
       document.getElementById('reset-modal-player').textContent = state.playerName;
       const list = document.getElementById('reset-per-pos-list');
-      list.innerHTML = [1, 2, 3, 4].map(lvl => {
+      list.innerHTML = ALL_LEVELS.map(lvl => {
         const meta = LEVEL_META[lvl];
         const prog = state.levelProgress[lvl];
         const hasProgress = prog.completed || prog.stars > 0 || prog.bestScore > 0;
@@ -4471,7 +5081,7 @@
         state.vipMode = true;
         state.lives = 999999;
         state.boosters = { fifty: 99, hint: 99, life: 99, reroll: 99 };
-        state.unlockedLevel = 4;
+        state.unlockedLevel = TOTAL_LEVELS;
       }
       run = null;
       saveState();
@@ -4788,7 +5398,7 @@
         state.vipMode = true;
         state.lives = 999999; // Treated as Infinity in UI & logic
         state.boosters = { fifty: 99, hint: 99, life: 99, reroll: 99 };
-        state.unlockedLevel = 4;
+        state.unlockedLevel = TOTAL_LEVELS;
         if (!state.playerName) state.playerName = 'Sir Junaedy (VIP)';
         saveState();
         closeModal('modal-secret');
@@ -4864,8 +5474,8 @@
       if (hasPlayer) {
         document.getElementById('lobby-player-name').textContent = state.playerName;
         document.getElementById('lobby-stat-score').textContent = state.score.toLocaleString('id-ID');
-        const totalStars = [1,2,3,4].reduce((s, l) => s + (state.levelProgress[l]?.stars || 0), 0);
-        document.getElementById('lobby-stat-stars').textContent = `${totalStars} / 12 ⭐`;
+        const totalStars = ALL_LEVELS.reduce((s, l) => s + (state.levelProgress[l]?.stars || 0), 0);
+        document.getElementById('lobby-stat-stars').textContent = `${totalStars} / ${TOTAL_LEVELS * 3} ⭐`;
         document.getElementById('lobby-stat-lives').textContent = state.vipMode ? '∞ ❤️' : `${state.lives} ❤️`;
         document.getElementById('lobby-stat-coins').textContent = `${state.coins} 🪙`;
       }
@@ -4880,20 +5490,20 @@
         badgeStrip.innerHTML = `<span class="text-xs font-bold text-zinc-400">Belum ada badge — selesaikan level untuk raih gelar!</span>`;
       }
 
-      // Render Candy Crush-Style Winding Route Map (Desktop S-Curve + Smartphone Auto-Optimized Zig-Zag!)
+      // Render Candy Crush-Style Winding Route Map for 6 Progressive Pos (Desktop 3-Tier S-Curve + Smartphone Zig-Zag!)
       const grid = document.getElementById('level-grid');
-      const highestUnlocked = state.vipMode ? 4 : state.unlockedLevel;
+      const highestUnlocked = state.vipMode ? TOTAL_LEVELS : state.unlockedLevel;
 
       function buildPosInfoCard(lvl, unlocked, prog, meta, compact = false) {
         const starsHTML = [1, 2, 3].map(s => `<span class="${s <= prog.stars ? 'opacity-100' : 'opacity-20 grayscale'}">⭐</span>`).join('');
         return `
-          <div class="nb-card-sm ${unlocked ? meta.cardBg : 'bg-white'} ${compact ? 'p-2.5' : 'p-3.5'} space-y-1.5 text-left min-w-0">
+          <div class="nb-card-sm ${unlocked ? meta.cardBg : 'bg-white'} ${compact ? 'p-2.5' : 'p-3'} space-y-1 text-left min-w-0">
             <div class="flex items-center justify-between gap-1.5">
               <span class="nb-badge ${meta.color} px-2 py-0.5 text-[10px] sm:text-[11px]">${meta.icon} POS ${lvl}</span>
               <span class="text-xs sm:text-sm tracking-tight">${starsHTML}</span>
             </div>
-            <h3 class="font-display font-extrabold text-sm sm:text-base leading-snug text-zinc-900">${meta.short}</h3>
-            <p class="text-[11px] sm:text-xs font-semibold text-zinc-700 leading-snug">${meta.desc}</p>
+            <h3 class="font-display font-extrabold text-sm sm:text-[15px] leading-snug text-zinc-900">${meta.short}</h3>
+            <p class="text-[11px] font-semibold text-zinc-700 leading-snug">${meta.desc}</p>
             <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-zinc-900/10">
               <span class="text-[10px] sm:text-[11px] font-extrabold text-zinc-600">
                 ${prog.completed ? `Best: <span class="text-purple-700">${prog.bestScore}</span>` : '10 Soal Acak'}
@@ -4912,14 +5522,16 @@
       function buildMedallion(lvl, unlocked, isCurrent, prog, meta, sizeCls = 'w-16 h-16 text-xl') {
         const gradMap = {
           1: 'bg-gradient-to-b from-[#D9F99D] to-[#65A30D]',
-          2: 'bg-gradient-to-b from-[#A5F3FC] to-[#0284C7]',
-          3: 'bg-gradient-to-b from-[#FEF08A] to-[#EA580C]',
-          4: 'bg-gradient-to-b from-[#FBCFE8] to-[#DB2777] text-white'
+          2: 'bg-gradient-to-b from-[#A7F3D0] to-[#059669]',
+          3: 'bg-gradient-to-b from-[#A5F3FC] to-[#0284C7]',
+          4: 'bg-gradient-to-b from-[#FEF08A] to-[#D97706]',
+          5: 'bg-gradient-to-b from-[#FED7AA] to-[#EA580C] text-white',
+          6: 'bg-gradient-to-b from-[#FBCFE8] to-[#DB2777] text-white'
         };
-        const starsAbove = [1, 2, 3].map(s => `<span class="text-sm sm:text-base drop-shadow ${s <= prog.stars ? 'opacity-100' : 'opacity-25 grayscale'}">⭐</span>`).join('');
+        const starsAbove = [1, 2, 3].map(s => `<span class="text-xs sm:text-sm drop-shadow ${s <= prog.stars ? 'opacity-100' : 'opacity-25 grayscale'}">⭐</span>`).join('');
         return `
           <div class="relative flex flex-col items-center shrink-0">
-            ${isCurrent ? `<div class="map-player-pin absolute -top-9 px-2 py-0.5 rounded-full bg-zinc-900 text-[#FFE600] border-2 border-white text-[10px] font-extrabold whitespace-nowrap shadow">🧑‍🚀 ${state.playerName || 'Kamu'}</div>` : ''}
+            ${isCurrent ? `<div class="map-player-pin absolute -top-8 px-2 py-0.5 rounded-full bg-zinc-900 text-[#FFE600] border-2 border-white text-[10px] font-extrabold whitespace-nowrap shadow">🧑‍🚀 ${state.playerName || 'Kamu'}</div>` : ''}
             <div class="flex gap-0.5 mb-1">${starsAbove}</div>
             <button
               onclick="${unlocked ? `startLevel(${lvl})` : `showReactionToast('Selesaikan Pos ${lvl - 1} dulu ya bro! 🔒', 'bg-[#FFE600]')`}"
@@ -4933,65 +5545,60 @@
         `;
       }
 
-      const seg1Done = highestUnlocked >= 2;
-      const seg2Done = highestUnlocked >= 3;
-      const seg3Done = highestUnlocked >= 4;
+      const segDone = (n) => highestUnlocked >= n;
 
-      // DESKTOP WINDING SERPENTINE S-CURVE MAP (NOT a straight line!)
+      // DESKTOP 6-POS WINDING 3-TIER S-CURVE MAP (NOT a straight line!)
       const desktopNodes = [
-        { lvl: 1, medPos: 'left-[7%] top-[10%]', cardSide: 'right' },
-        { lvl: 2, medPos: 'right-[7%] top-[27%]', cardSide: 'left' },
-        { lvl: 3, medPos: 'left-[10%] top-[53%]', cardSide: 'right' },
-        { lvl: 4, medPos: 'right-[7%] top-[71%]', cardSide: 'left' }
+        { lvl: 1, medPos: 'left-[5%] top-[4%]', cardSide: 'right' },
+        { lvl: 2, medPos: 'right-[5%] top-[16%]', cardSide: 'left' },
+        { lvl: 3, medPos: 'left-[7%] top-[36%]', cardSide: 'right' },
+        { lvl: 4, medPos: 'right-[6%] top-[49%]', cardSide: 'left' },
+        { lvl: 5, medPos: 'left-[6%] top-[69%]', cardSide: 'right' },
+        { lvl: 6, medPos: 'right-[5%] top-[81%]', cardSide: 'left' }
       ];
 
+      const dRoadFull = "M 95 92 C 330 25, 650 35, 905 190 C 965 245, 860 325, 510 340 C 170 355, 65 365, 115 415 C 185 480, 660 445, 895 510 C 960 555, 865 655, 505 668 C 160 680, 55 695, 110 745 C 185 810, 580 865, 905 820";
       const desktopHTML = `
-        <div class="hidden md:block relative w-full h-[640px] select-none">
-          <!-- Illustrated Scenery & Winding Candy Crush S-Curve Road SVG -->
-          <svg viewBox="0 0 1000 640" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
-            <!-- Soft clouds & hills -->
-            <circle cx="90" cy="70" r="34" fill="#FFFFFF" fill-opacity="0.7"/>
-            <circle cx="122" cy="72" r="24" fill="#FFFFFF" fill-opacity="0.7"/>
-            <circle cx="880" cy="80" r="38" fill="#FFFFFF" fill-opacity="0.75"/>
-            <circle cx="920" cy="86" r="26" fill="#FFFFFF" fill-opacity="0.75"/>
-            <ellipse cx="220" cy="620" rx="280" ry="70" fill="#BEF264" fill-opacity="0.45"/>
-            <ellipse cx="780" cy="630" rx="300" ry="85" fill="#FDE68A" fill-opacity="0.55"/>
+        <div class="hidden md:block relative w-full h-[940px] select-none">
+          <svg viewBox="0 0 1000 940" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+            <!-- Soft illustrated clouds & meadow hills -->
+            <circle cx="88" cy="58" r="32" fill="#FFFFFF" fill-opacity="0.72"/>
+            <circle cx="120" cy="60" r="22" fill="#FFFFFF" fill-opacity="0.72"/>
+            <circle cx="885" cy="70" r="36" fill="#FFFFFF" fill-opacity="0.75"/>
+            <circle cx="922" cy="76" r="24" fill="#FFFFFF" fill-opacity="0.75"/>
+            <ellipse cx="220" cy="925" rx="300" ry="75" fill="#BEF264" fill-opacity="0.45"/>
+            <ellipse cx="780" cy="930" rx="310" ry="90" fill="#FDE68A" fill-opacity="0.55"/>
 
-            <!-- Winding S-Curve Road Outer Ink Border -->
-            <path d="M 110 115 C 320 40, 620 40, 885 225 C 940 270, 870 365, 530 375 C 210 385, 85 390, 145 450 C 215 520, 560 580, 885 510"
-                  fill="none" stroke="#18181B" stroke-width="38" stroke-linecap="round"/>
-            <!-- Road Cobblestone Base -->
-            <path d="M 110 115 C 320 40, 620 40, 885 225 C 940 270, 870 365, 530 375 C 210 385, 85 390, 145 450 C 215 520, 560 580, 885 510"
-                  fill="none" stroke="#FEF3C7" stroke-width="28" stroke-linecap="round"/>
+            <!-- Winding S-Curve Road Border & Cobblestone -->
+            <path d="${dRoadFull}" fill="none" stroke="#18181B" stroke-width="38" stroke-linecap="round"/>
+            <path d="${dRoadFull}" fill="none" stroke="#FEF3C7" stroke-width="28" stroke-linecap="round"/>
 
-            <!-- Segment 1->2 Highlight -->
-            <path d="M 110 115 C 320 40, 620 40, 885 225"
-                  fill="none" stroke="${seg1Done ? '#A3FF12' : '#CBD5E1'}" stroke-width="14" stroke-dasharray="16 12" stroke-linecap="round"/>
-            <!-- Segment 2->3 Highlight -->
-            <path d="M 885 225 C 940 270, 870 365, 530 375 C 210 385, 85 390, 145 450"
-                  fill="none" stroke="${seg2Done ? '#00E5FF' : '#CBD5E1'}" stroke-width="14" stroke-dasharray="16 12" stroke-linecap="round"/>
-            <!-- Segment 3->4 Highlight -->
-            <path d="M 145 450 C 215 520, 560 580, 885 510"
-                  fill="none" stroke="${seg3Done ? '#FF4D8D' : '#CBD5E1'}" stroke-width="14" stroke-dasharray="16 12" stroke-linecap="round"/>
+            <!-- Progress-Colored Glowing Path Segments -->
+            <path d="M 95 92 C 330 25, 650 35, 905 190" fill="none" stroke="${segDone(2) ? '#A3FF12' : '#CBD5E1'}" stroke-width="13" stroke-dasharray="15 12" stroke-linecap="round"/>
+            <path d="M 905 190 C 965 245, 860 325, 510 340 C 170 355, 65 365, 115 415" fill="none" stroke="${segDone(3) ? '#4ADE80' : '#CBD5E1'}" stroke-width="13" stroke-dasharray="15 12" stroke-linecap="round"/>
+            <path d="M 115 415 C 185 480, 660 445, 895 510" fill="none" stroke="${segDone(4) ? '#00E5FF' : '#CBD5E1'}" stroke-width="13" stroke-dasharray="15 12" stroke-linecap="round"/>
+            <path d="M 895 510 C 960 555, 865 655, 505 668 C 160 680, 55 695, 110 745" fill="none" stroke="${segDone(5) ? '#FFE600' : '#CBD5E1'}" stroke-width="13" stroke-dasharray="15 12" stroke-linecap="round"/>
+            <path d="M 110 745 C 185 810, 580 865, 905 820" fill="none" stroke="${segDone(6) ? '#FF4D8D' : '#CBD5E1'}" stroke-width="13" stroke-dasharray="15 12" stroke-linecap="round"/>
 
-            <!-- Decorative Candy Map Trees / Landmarks -->
-            <text x="485" y="135" font-size="28">🌲</text>
-            <text x="518" y="150" font-size="22">🎲</text>
-            <text x="485" y="340" font-size="26">🪙</text>
-            <text x="420" y="510" font-size="26">🃏</text>
-            <text x="895" y="468" font-size="28">🏰</text>
+            <!-- Decorative Map Landmarks -->
+            <text x="485" y="108" font-size="26">🌲</text>
+            <text x="518" y="122" font-size="22">🌱</text>
+            <text x="485" y="310" font-size="25">🪙</text>
+            <text x="475" y="458" font-size="25">🎲</text>
+            <text x="495" y="638" font-size="25">🃏</text>
+            <text x="900" y="772" font-size="28">🏰</text>
           </svg>
 
-          <!-- 4 Positioned Winding Stage Stops -->
+          <!-- 6 Positioned Winding Stage Stops -->
           ${desktopNodes.map(n => {
             const meta = LEVEL_META[n.lvl];
             const prog = state.levelProgress[n.lvl];
             const unlocked = state.vipMode || n.lvl <= state.unlockedLevel;
             const isCurrent = n.lvl === highestUnlocked;
-            const med = buildMedallion(n.lvl, unlocked, isCurrent, prog, meta, 'w-[72px] h-[72px] text-2xl');
+            const med = buildMedallion(n.lvl, unlocked, isCurrent, prog, meta, 'w-[68px] h-[68px] text-2xl');
             const card = `<div class="w-[300px] lg:w-[345px]">${buildPosInfoCard(n.lvl, unlocked, prog, meta, false)}</div>`;
             return `
-              <div class="absolute ${n.medPos} flex items-center gap-3.5 z-10">
+              <div class="absolute ${n.medPos} flex items-center gap-3 z-10">
                 ${n.cardSide === 'left' ? card + med : med + card}
               </div>
             `;
@@ -4999,25 +5606,22 @@
         </div>
       `;
 
-      // SMARTPHONE AUTO-OPTIMIZED WINDING ZIG-ZAG S-PATH (Alternating Left <-> Right Curve!)
+      // SMARTPHONE AUTO-OPTIMIZED 6-POS WINDING ZIG-ZAG S-PATH
+      const mRoad = "M 68 75 C 295 105, 310 190, 285 255 C 255 320, 55 335, 72 425 C 90 515, 295 530, 282 615 C 265 700, 55 715, 72 805 C 90 895, 295 910, 280 995";
       const mobileHTML = `
         <div class="block md:hidden relative py-4 px-1">
-          <!-- Winding Vertical S-Curve Road Behind Mobile Nodes -->
-          <svg viewBox="0 0 360 760" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
-            <path d="M 70 85 C 290 120, 310 210, 285 275 C 255 345, 55 360, 75 465 C 95 570, 295 585, 280 680"
-                  fill="none" stroke="#18181B" stroke-width="28" stroke-linecap="round"/>
-            <path d="M 70 85 C 290 120, 310 210, 285 275 C 255 345, 55 360, 75 465 C 95 570, 295 585, 280 680"
-                  fill="none" stroke="#FEF3C7" stroke-width="20" stroke-linecap="round"/>
-            <path d="M 70 85 C 290 120, 310 210, 285 275"
-                  fill="none" stroke="${seg1Done ? '#A3FF12' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
-            <path d="M 285 275 C 255 345, 55 360, 75 465"
-                  fill="none" stroke="${seg2Done ? '#00E5FF' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
-            <path d="M 75 465 C 95 570, 295 585, 280 680"
-                  fill="none" stroke="${seg3Done ? '#FF4D8D' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+          <svg viewBox="0 0 360 1080" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+            <path d="${mRoad}" fill="none" stroke="#18181B" stroke-width="28" stroke-linecap="round"/>
+            <path d="${mRoad}" fill="none" stroke="#FEF3C7" stroke-width="20" stroke-linecap="round"/>
+            <path d="M 68 75 C 295 105, 310 190, 285 255" fill="none" stroke="${segDone(2) ? '#A3FF12' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+            <path d="M 285 255 C 255 320, 55 335, 72 425" fill="none" stroke="${segDone(3) ? '#4ADE80' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+            <path d="M 72 425 C 90 515, 295 530, 282 615" fill="none" stroke="${segDone(4) ? '#00E5FF' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+            <path d="M 282 615 C 265 700, 55 715, 72 805" fill="none" stroke="${segDone(5) ? '#FFE600' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+            <path d="M 72 805 C 90 895, 295 910, 280 995" fill="none" stroke="${segDone(6) ? '#FF4D8D' : '#CBD5E1'}" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
           </svg>
 
-          <div class="relative z-10 space-y-8">
-            ${[1, 2, 3, 4].map(lvl => {
+          <div class="relative z-10 space-y-7">
+            ${ALL_LEVELS.map(lvl => {
               const meta = LEVEL_META[lvl];
               const prog = state.levelProgress[lvl];
               const unlocked = state.vipMode || lvl <= state.unlockedLevel;
@@ -5090,6 +5694,10 @@
       document.getElementById('hud-player-name').textContent = state.playerName;
       document.getElementById('hud-lives').textContent = state.vipMode ? '∞' : state.lives;
       document.getElementById('hud-score').textContent = (state.score + run.levelScore).toLocaleString('id-ID');
+      const hudCoins = document.getElementById('hud-coins');
+      if (hudCoins) hudCoins.textContent = state.coins.toLocaleString('id-ID');
+      const barCoins = document.getElementById('bar-shop-coins');
+      if (barCoins) barCoins.textContent = state.coins.toLocaleString('id-ID');
       const mult = Math.min(5, 1 + Math.floor(run.combo / 2));
       document.getElementById('hud-combo').textContent = run.combo >= 2 ? `x${mult} (${run.combo}🔥)` : `x1`;
 
@@ -5219,8 +5827,11 @@
         const speedBonus = Math.max(0, Math.round(60 - elapsedSec * 2));
         const mult = Math.min(5, 1 + Math.floor(run.combo / 2));
         const gained = (100 + speedBonus) * mult;
+        const coinGain = 10 + mult * 3;
         run.levelScore += gained;
-        run.coinsEarned += 10 + mult * 3;
+        run.coinsEarned += coinGain;
+        state.coins += coinGain; // Immediately spendable in Booster Shop!
+        saveState();
 
         if (run.combo >= 2) {
           AudioEngine.combo(run.combo);
@@ -5325,6 +5936,23 @@
           <div class="leading-relaxed">${st}</div>
         </li>
       `).join('');
+
+      // Render Step-by-Step Quick Trick & Why It Works (when available!)
+      const qtWrap = document.getElementById('fb-quicktrick-wrap');
+      const qtList = document.getElementById('fb-quicktrick-list');
+      if (Array.isArray(q.quickTrick) && q.quickTrick.length > 0) {
+        qtWrap.classList.remove('hidden');
+        qtList.innerHTML = q.quickTrick.map((qt) => `
+          <li class="flex items-start gap-2.5 bg-white border-2 border-emerald-600/30 rounded-xl p-2.5">
+            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">⚡</span>
+            <div class="leading-relaxed">${qt}</div>
+          </li>
+        `).join('');
+      } else {
+        qtWrap.classList.add('hidden');
+        qtList.innerHTML = '';
+      }
+
       document.getElementById('fb-tip-text').innerHTML = q.tip;
 
       document.getElementById('modal-feedback').classList.remove('hidden');
@@ -5472,20 +6100,20 @@
         else if (correctCount >= 4) stars = 1;
       }
 
-      // Update global state
+      // Update global state (coins per correct answer were already credited immediately!)
       state.score += run.levelScore;
       const bonusCoins = stars * 25;
       const totalCoinsRun = run.coinsEarned + bonusCoins;
-      state.coins += totalCoinsRun;
+      state.coins += bonusCoins;
 
       const prog = state.levelProgress[run.level];
       if (!isGameOver && stars >= 1) {
         prog.completed = true;
         prog.stars = Math.max(prog.stars, stars);
         prog.bestScore = Math.max(prog.bestScore, run.levelScore);
-        if (run.level < 4 && state.unlockedLevel < run.level + 1) {
+        if (run.level < TOTAL_LEVELS && state.unlockedLevel < run.level + 1) {
           state.unlockedLevel = run.level + 1;
-          // Gift +1 random booster on first clear of a level
+          // Gift +1 bonus booster on first clear of a Pos
           if (!state.vipMode) {
             state.boosters.fifty++;
             state.boosters.hint++;
@@ -5552,7 +6180,7 @@
 
       // Next Level Button
       const nextBtn = document.getElementById('btn-next-level');
-      const canNext = run.level < 4 && (state.vipMode || state.unlockedLevel > run.level);
+      const canNext = run.level < TOTAL_LEVELS && (state.vipMode || state.unlockedLevel > run.level);
       nextBtn.classList.toggle('hidden', !canNext);
 
       showView('result');
@@ -5572,8 +6200,102 @@
     }
 
     function startNextLevelFromResult() {
-      if (!run || run.level >= 4) return;
+      if (!run || run.level >= TOTAL_LEVELS) return;
       startLevel(run.level + 1);
+    }
+
+    /* =========================================================================
+       12B. COIN BOOSTER SHOP (BELI BOOSTER PAKAI KOIN!)
+    ========================================================================= */
+    const BOOSTER_SHOP = {
+      fifty:  { name: '✂️ 50:50 (Hapus 2 Opsi)', desc: 'Hilangkan 2 opsi pengecoh yang salah di soal aktif.', price: 40, bg: 'bg-[#FFFBE0]' },
+      hint:   { name: '💡 Bisikan Rumus (Hint)', desc: 'Buka petunjuk rumus & langkah awal dari Sir Junaedy.', price: 30, bg: 'bg-[#E6FCFF]' },
+      life:   { name: '❤️ Extra Nyawa (+1 ❤️)', desc: 'Tambah 1 nyawa saat kritis agar tidak Game Over.', price: 50, bg: 'bg-[#FFF0F6]' },
+      reroll: { name: '🔄 Reroll Soal', desc: 'Ganti soal dengan variasi angka baru di kesulitan sama.', price: 35, bg: 'bg-[#F5FFE6]' },
+      bundle: { name: '🎁 Paket Kombo Sultan', desc: '+1 untuk semua 4 booster sekaligus!', price: 130, bg: 'bg-[#FFF8CC]' }
+    };
+
+    function openShopModal() {
+      if (!state.playerName) {
+        AudioEngine.wrong();
+        showReactionToast('Daftar / masuk dulu ya sebelum belanja di Toko Booster! 🔐', 'bg-[#FFE600]');
+        return;
+      }
+      AudioEngine.click();
+      renderShopModal();
+      openModal('modal-shop');
+    }
+
+    function renderShopModal() {
+      document.getElementById('shop-coins-balance').textContent = `${state.coins.toLocaleString('id-ID')} 🪙`;
+      document.getElementById('shop-vip-banner').classList.toggle('hidden', !state.vipMode);
+
+      const grid = document.getElementById('shop-items-grid');
+      const keys = ['fifty', 'hint', 'life', 'reroll'];
+      grid.innerHTML = keys.map(k => {
+        const item = BOOSTER_SHOP[k];
+        const stock = state.vipMode ? 99 : state.boosters[k];
+        const canAfford = !state.vipMode && state.coins >= item.price;
+        return `
+          <div class="nb-card-sm ${item.bg} p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-extrabold text-sm sm:text-base text-zinc-900">${item.name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-zinc-900 text-[#FFE600] text-[11px] font-extrabold">Punya: ${stock}</span>
+              </div>
+              <p class="text-xs font-semibold text-zinc-700 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+            <button
+              onclick="buyBooster('${k}')"
+              ${canAfford ? '' : 'disabled'}
+              class="nb-btn ${canAfford ? 'bg-[#A3FF12]' : 'bg-zinc-200'} w-full py-2 text-xs sm:text-sm"
+            >
+              ${state.vipMode ? '👑 Gratis di Mode VIP' : (canAfford ? `Beli +1 (${item.price} 🪙)` : `Koin Kurang (${item.price} 🪙)`)}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const bundleBtn = document.getElementById('shop-buy-bundle');
+      if (bundleBtn) {
+        const canBundle = !state.vipMode && state.coins >= BOOSTER_SHOP.bundle.price;
+        bundleBtn.disabled = !canBundle;
+        bundleBtn.textContent = state.vipMode
+          ? '👑 VIP (99x)'
+          : (canBundle ? `Beli ${BOOSTER_SHOP.bundle.price} 🪙` : `Butuh ${BOOSTER_SHOP.bundle.price} 🪙`);
+      }
+    }
+
+    function buyBooster(itemKey) {
+      if (state.vipMode) {
+        showReactionToast('Di Mode VIP semua booster sudah 99x gratis! 👑', 'bg-[#FFE600]');
+        return;
+      }
+      const item = BOOSTER_SHOP[itemKey];
+      if (!item) return;
+      if (state.coins < item.price) {
+        AudioEngine.wrong();
+        showReactionToast(`Koin kamu belum cukup (butuh ${item.price} 🪙)!`, 'bg-[#FF4D8D] text-white');
+        return;
+      }
+
+      state.coins -= item.price;
+      if (itemKey === 'bundle') {
+        state.boosters.fifty++;
+        state.boosters.hint++;
+        state.boosters.life++;
+        state.boosters.reroll++;
+      } else {
+        state.boosters[itemKey]++;
+      }
+      saveState();
+      AudioEngine.booster();
+      Confetti.burst(40);
+      renderShopModal();
+      renderLobby();
+      if (run) renderQuizScreen();
+      showReactionToast(`🛒 Berhasil beli ${item.name}!`, 'bg-[#A3FF12]');
+      Mascot.say('happy', `Asyik! Belanja ${item.name} sukses pakai koinmu! Makin OP deh! 🛒🔥`);
     }
 
     function openReviewWrongModal() {
@@ -5605,9 +6327,14 @@
             <div class="stage-3d-card">${q.svg}</div>
           </div>
           <div class="space-y-1.5 text-xs sm:text-sm font-semibold text-zinc-800">
-            <div class="font-extrabold text-blue-900">📝 Langkah Penyelesaian:</div>
+            <div class="font-extrabold text-blue-900">📝 Langkah Penyelesaian (Cara Biasa):</div>
             ${q.steps.map((s, si) => `<div class="bg-white border border-zinc-200 rounded-lg px-3 py-1.5"><strong>${si+1}.</strong> ${s}</div>`).join('')}
           </div>
+          ${Array.isArray(q.quickTrick) && q.quickTrick.length > 0 ? `
+          <div class="bg-emerald-50 border-2 border-emerald-600 rounded-xl p-3 space-y-1.5 text-xs sm:text-sm font-semibold text-zinc-800">
+            <div class="font-extrabold text-emerald-900">⚡ Trik Super Cepat Sir Junaedy (Step-by-Step &amp; Kenapa Bisa Begitu!):</div>
+            ${q.quickTrick.map(qt => `<div class="bg-white border border-emerald-200 rounded-lg px-3 py-1.5">⚡ ${qt}</div>`).join('')}
+          </div>` : ''}
           <div class="bg-[#FFE600]/40 border-2 border-zinc-900 rounded-xl p-3 text-xs sm:text-sm font-bold">
             👨‍🏫 <strong>Catatan Sir Junaedy:</strong> ${q.tip}
           </div>
@@ -5774,8 +6501,10 @@
       // Marble Bag Simulator
       bagInit: { red: 4, blue: 3, green: 3 },
       bagCurr: { red: 4, blue: 3, green: 3 },
+      drawCount: 1, // 1, 2, or 3 balls at once!
       withReplacement: true,
-      history: []
+      history: [],
+      lastDrawn: []
     };
 
     function openLabModal() {
@@ -5906,7 +6635,7 @@
 
         if (!actor.querySelector('.cube-3d')) {
           actor.innerHTML = `<div class="flex flex-col items-center">
-            <span class="mb-1 px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-700 text-[10px] font-extrabold text-emerald-900">▼ Sisi Atas = Hasil</span>
+            <span class="mb-2 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-700 text-[10px] font-extrabold text-emerald-900">▼ Sisi Atas = Hasil Pelemparan</span>
             <div class="cube-3d-wrap">
               <div class="cube-3d-camera">
                 <div class="cube-3d" id="sim-cube-3d-el">
@@ -5914,7 +6643,7 @@
                 </div>
               </div>
             </div>
-            <div class="floor-shadow-3d"></div>
+            <div class="die-table-felt"><div class="die-table-shadow"></div></div>
           </div>`;
         }
         const cubeEl = document.getElementById('sim-cube-3d-el');
@@ -5972,7 +6701,7 @@
       }).join('');
     }
 
-    // Marble Bag Simulator
+    // Marble Bag Simulator (Supports 1, 2, or 3 Balls Drawn At Once!)
     function adjustBagConfig(color, delta) {
       AudioEngine.click();
       const next = Math.max(0, Math.min(10, LabSim.bagInit[color] + delta));
@@ -5980,6 +6709,19 @@
       if (next + sumOthers < 1) return; // Keep at least 1 marble total
       LabSim.bagInit[color] = next;
       resetBagSim(false);
+    }
+
+    function setBagDrawCount(k) {
+      AudioEngine.click();
+      LabSim.drawCount = k;
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`bag-count-${n}`);
+        if (btn) {
+          btn.classList.toggle('bg-[#FFE600]', n === k);
+          btn.classList.toggle('bg-white', n !== k);
+        }
+      });
+      renderBagLab();
     }
 
     function setBagMode(withRep) {
@@ -5996,26 +6738,39 @@
       if (playClick) AudioEngine.click();
       LabSim.bagCurr = { ...LabSim.bagInit };
       LabSim.history = [];
+      LabSim.lastDrawn = [];
       renderBagLab();
     }
 
     function drawMarbleSim() {
+      const k = LabSim.drawCount || 1;
       const total = LabSim.bagCurr.red + LabSim.bagCurr.blue + LabSim.bagCurr.green;
       if (total <= 0) {
         AudioEngine.wrong();
         showReactionToast('Kantong sudah kosong! Klik Reset Kantong 🔄', 'bg-[#FFE600]');
         return;
       }
-      AudioEngine.roll();
-      const r = Math.random() * total;
-      let picked = 'green';
-      if (r < LabSim.bagCurr.red) picked = 'red';
-      else if (r < LabSim.bagCurr.red + LabSim.bagCurr.blue) picked = 'blue';
-
-      if (!LabSim.withReplacement) {
-        LabSim.bagCurr[picked]--;
+      if (!LabSim.withReplacement && total < k) {
+        AudioEngine.wrong();
+        showReactionToast(`Bola tersisa tinggal ${total} (kurang dari ${k} bola)! Klik Reset Kantong 🔄`, 'bg-[#FFE600]');
+        return;
       }
-      LabSim.history.push(picked);
+      AudioEngine.roll();
+      const batch = [];
+      for (let step = 0; step < k; step++) {
+        const currTot = LabSim.bagCurr.red + LabSim.bagCurr.blue + LabSim.bagCurr.green;
+        if (currTot <= 0) break;
+        const r = Math.random() * currTot;
+        let picked = 'green';
+        if (r < LabSim.bagCurr.red) picked = 'red';
+        else if (r < LabSim.bagCurr.red + LabSim.bagCurr.blue) picked = 'blue';
+        if (!LabSim.withReplacement) {
+          LabSim.bagCurr[picked]--;
+        }
+        batch.push(picked);
+      }
+      LabSim.lastDrawn = batch;
+      LabSim.history.push(batch);
       renderBagLab();
     }
 
@@ -6023,6 +6778,12 @@
       document.getElementById('bag-cfg-red').textContent = LabSim.bagInit.red;
       document.getElementById('bag-cfg-blue').textContent = LabSim.bagInit.blue;
       document.getElementById('bag-cfg-green').textContent = LabSim.bagInit.green;
+
+      const k = LabSim.drawCount || 1;
+      const drawBtn = document.getElementById('btn-draw-marble-sim');
+      if (drawBtn) {
+        drawBtn.textContent = k === 1 ? '✋ Ambil 1 Bola Acak!' : `✋ Ambil ${k} Bola Sekaligus!`;
+      }
 
       const c = LabSim.bagCurr;
       const total = c.red + c.blue + c.green;
@@ -6035,23 +6796,72 @@
       ].filter(g => g.count > 0);
 
       document.getElementById('bag-svg-display').innerHTML = total > 0
-        ? svgMarbleBag(groups, [], `Mode: ${LabSim.withReplacement ? 'Dengan Pengembalian' : 'Tanpa Pengembalian'}`)
+        ? svgMarbleBag(groups, [], `Ambil ${k} bola • ${LabSim.withReplacement ? 'Dengan Pengembalian' : 'Tanpa Pengembalian'}`)
         : `<div class="py-8 text-center font-extrabold text-zinc-500">Kantong kosong! Klik "Reset Kantong" untuk mengisi ulang.</div>`;
 
+      // Last Drawn Banner
+      const lastBanner = document.getElementById('bag-last-draw-banner');
+      if (lastBanner) {
+        if (LabSim.lastDrawn.length > 0) {
+          const nameMap = { red: '🔴 Merah', blue: '🔵 Biru', green: '🟢 Hijau' };
+          lastBanner.classList.remove('hidden');
+          lastBanner.innerHTML = `✨ Terakhir Terambil (${LabSim.lastDrawn.length} bola): <strong>${LabSim.lastDrawn.map(x => nameMap[x]).join(' + ')}</strong>`;
+        } else {
+          lastBanner.classList.add('hidden');
+        }
+      }
+
+      // Live Probabilities dynamically adapt to k = 1, 2, or 3 balls!
+      const probTitle = document.getElementById('bag-prob-title');
       const probEl = document.getElementById('bag-live-probs');
-      const items = [
-        { key: 'red', label: '🔴 Merah', cls: 'bg-rose-50 text-rose-800 border-rose-300' },
-        { key: 'blue', label: '🔵 Biru', cls: 'bg-sky-50 text-sky-800 border-sky-300' },
-        { key: 'green', label: '🟢 Hijau', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' }
-      ];
-      probEl.innerHTML = items.map(it => {
-        const cnt = c[it.key];
-        const frac = total > 0 ? fracHTML(cnt, total) : '0';
-        const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) + '%' : '0%';
-        return `<div class="border-2 ${it.cls} rounded-xl p-2">
-          <div class="text-[11px]">${it.label}</div>
-          <div class="text-base my-0.5">${frac}</div>
-          <div class="text-[11px] opacity-80">${pct}</div>
+      let probCards = [];
+
+      if (k === 1) {
+        if (probTitle) probTitle.textContent = 'Peluang Ambil 1 Bola Berikutnya:';
+        probEl.className = 'grid grid-cols-3 gap-2 text-center text-xs sm:text-sm font-extrabold';
+        probCards = [
+          { label: '🔴 Merah', num: c.red, den: total, cls: 'bg-rose-50 text-rose-800 border-rose-300' },
+          { label: '🔵 Biru', num: c.blue, den: total, cls: 'bg-sky-50 text-sky-800 border-sky-300' },
+          { label: '🟢 Hijau', num: c.green, den: total, cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' }
+        ];
+      } else if (k === 2) {
+        if (probTitle) probTitle.textContent = `Peluang Ambil 2 Bola (${LabSim.withReplacement ? 'Dengan Pengembalian' : 'Tanpa Pengembalian'}):`;
+        probEl.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-extrabold';
+        const den = LabSim.withReplacement ? total * total : nCr(total, 2);
+        const p2R = LabSim.withReplacement ? c.red * c.red : nCr(c.red, 2);
+        const p2B = LabSim.withReplacement ? c.blue * c.blue : nCr(c.blue, 2);
+        const p2G = LabSim.withReplacement ? c.green * c.green : nCr(c.green, 2);
+        const p1R1B = LabSim.withReplacement ? 2 * c.red * c.blue : c.red * c.blue;
+        probCards = [
+          { label: '🔴🔴 2 Merah', num: p2R, den, cls: 'bg-rose-50 text-rose-800 border-rose-300' },
+          { label: '🔵🔵 2 Biru', num: p2B, den, cls: 'bg-sky-50 text-sky-800 border-sky-300' },
+          { label: '🟢🟢 2 Hijau', num: p2G, den, cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' },
+          { label: '🔴🔵 1M & 1B', num: p1R1B, den, cls: 'bg-purple-50 text-purple-800 border-purple-300' }
+        ];
+      } else {
+        if (probTitle) probTitle.textContent = `Peluang Ambil 3 Bola (${LabSim.withReplacement ? 'Dengan Pengembalian' : 'Tanpa Pengembalian'}):`;
+        probEl.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-extrabold';
+        const den = LabSim.withReplacement ? total * total * total : nCr(total, 3);
+        const p3R = LabSim.withReplacement ? c.red * c.red * c.red : nCr(c.red, 3);
+        const p3B = LabSim.withReplacement ? c.blue * c.blue * c.blue : nCr(c.blue, 3);
+        const p3G = LabSim.withReplacement ? c.green * c.green * c.green : nCr(c.green, 3);
+        const p2R1B = LabSim.withReplacement ? 3 * c.red * c.red * c.blue : nCr(c.red, 2) * c.blue;
+        probCards = [
+          { label: '🔴🔴🔴 3 Merah', num: p3R, den, cls: 'bg-rose-50 text-rose-800 border-rose-300' },
+          { label: '🔵🔵🔵 3 Biru', num: p3B, den, cls: 'bg-sky-50 text-sky-800 border-sky-300' },
+          { label: '🟢🟢🟢 3 Hijau', num: p3G, den, cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' },
+          { label: '🔴🔴🔵 2M & 1B', num: p2R1B, den, cls: 'bg-purple-50 text-purple-800 border-purple-300' }
+        ];
+      }
+
+      probEl.innerHTML = probCards.map(card => {
+        const valid = card.den > 0;
+        const frac = valid ? fracHTML(card.num, card.den) : '0';
+        const pct = valid ? ((card.num / card.den) * 100).toFixed(1) + '%' : '0%';
+        return `<div class="border-2 ${card.cls} rounded-xl p-2">
+          <div class="text-[10.5px]">${card.label}</div>
+          <div class="text-sm sm:text-base my-0.5">${frac}</div>
+          <div class="text-[10.5px] opacity-80">${pct}</div>
         </div>`;
       }).join('');
 
@@ -6061,9 +6871,11 @@
         histEl.innerHTML = 'Belum ada pengambilan...';
       } else {
         const mapDot = { red: '🔴', blue: '🔵', green: '🟢' };
-        histEl.innerHTML = LabSim.history.slice(-24).map((h, i) =>
-          `<span class="px-1.5 py-0.5 bg-zinc-100 border border-zinc-300 rounded-md text-xs font-extrabold text-zinc-800">${LabSim.history.length > 24 ? LabSim.history.length - 24 + i + 1 : i + 1}.${mapDot[h]}</span>`
-        ).join('');
+        histEl.innerHTML = LabSim.history.slice(-18).map((batch, i) => {
+          const dots = Array.isArray(batch) ? batch.map(b => mapDot[b]).join('') : mapDot[batch];
+          const idxNum = LabSim.history.length > 18 ? LabSim.history.length - 18 + i + 1 : i + 1;
+          return `<span class="px-1.5 py-0.5 bg-zinc-100 border border-zinc-300 rounded-md text-xs font-extrabold text-zinc-800">${idxNum}.${dots}</span>`;
+        }).join('');
       }
     }
 
